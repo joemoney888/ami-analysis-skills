@@ -14,10 +14,10 @@ reported rather than guessed.
 
 ## Four skills
 
-- analyze_asset(instrument, bars, timeframe): EMA, RSI, ATR and return summary.
+- analyze_asset(instrument, bars, timeframe): full-history EMA and Wilder RSI/ATR, plus return summary.
 - analyze_timeframes(instrument, timeframe_bars): compares timeframe assessments.
 - analyze_sentiment(instrument, provider_data): normalises an explicit external sentiment payload.
-- analyze_correlations(instrument_bars): Pearson and Spearman correlation of aligned returns.
+- analyze_correlations(instrument_bars): Pearson and Spearman correlation of returns aligned by identical start and end timestamps.
 
 Functions return JSON-serialisable dictionaries. They accept Ami's six-column bar rows
 (timestamp_ms, open, high, low, close, volume) or dictionaries with equivalent fields.
