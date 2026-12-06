@@ -24,12 +24,17 @@ Functions return JSON-serialisable dictionaries. They accept Ami's six-column ba
 
 ## Read-only local diagnostic
 
-From the repository root:
+This repository is a separate package, so it does not contain Ami's private research data.
+The CLI expects this package to be copied into Ami's existing `research/analysis_skills/`
+directory, alongside Ami's existing `research/data/` tree. Once installed there, run from
+the Ami repository root:
 
     cd research
     python -m analysis_skills --periods H1,D1,M15
 
-This reads existing symbols.json and compressed bar files and prints a JSON report.
+This reads Ami's existing `data/symbols.json` and `data/bars/*.csv.gz` files and prints
+a JSON report. Running the CLI in this standalone package repository without Ami's data
+will correctly return `missing_symbols_file`.
 It does not call a broker, fetch data, write files, or invoke the trading/research loop.
 Missing symbols, periods and insufficient history are explicitly reported.
 
