@@ -17,3 +17,6 @@ Pre-register before testing: question, calculations, thresholds, timestamps, nul
 
 ## Evidence rules
 Stale, unknown or unavailable data is never silently used. Timestamps follow one bar-close convention. Cost assumptions are labelled as assumptions. The multiple-testing count (including the separate index-repo ledger) is not edited by hand.
+
+## Statistical procedures
+Before a statistical procedure is used to make an inferential claim in AMI it must have: a written specification; a defined null hypothesis and test statistic; a pre-specified sampling and resampling procedure; simulation-based calibration under plausible data-generating processes; reported Monte Carlo uncertainty; a documented sample-size and power assessment; and a clear separation of exploratory from confirmatory results. Calibration under simulated processes is necessary but does not prove validity on real market data. No method gains approval merely because it performs better than a previously rejected method, and a longer sample does not by itself validate one. Approval of any statistical method is the owner's decision.

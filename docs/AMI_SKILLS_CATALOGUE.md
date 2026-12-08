@@ -36,7 +36,7 @@ Each skill is an AMI-specific module to be written independently (no dependency 
 - **Must not:** Present speculation as confirmed; use any provider without approval.
 
 ## C. Market state and setup tracking
-- **Status:** EXPLORATORY (descriptors designed; Stage 2R regime study not run)
+- **Status:** NOT STARTED as a validated capability (descriptors discussed only; regime-recognition research is not approved and has not been run)
 - **Purpose and responsibilities:** Track how a market develops: volatility expansion/contraction, trend/range, setup development and invalidation.
 - **Inputs:** Completed bars only, per timeframe.
 - **Outputs:** State plus a label: developing or confirmed; invalidation events.

@@ -10,6 +10,8 @@ AMI should understand the market well enough to know when it has a meaningful op
 ## Where the repositories actually stand (checked 8 Dec 2026)
 - This repository (`ami-analysis-skills`, branch `main`, commit `f92c29a`) holds only the **early** analysis-skills package (10 unit tests, which pass). It does **not** contain the Stage 0.6 corrections, the Stage 2A evidence ledger or any Stage 2B material.
 - Those live in the `bot-contest` repository: Stage 0.6 corrections `463d2751` / `bd11bd47` (branch `ami-analysis-skills-corrections`), Stage 2A Phase 1 `be918ca1` (branch `ami-stage2-evidence-foundation`). Neither branch is merged. How the two repositories should be reconciled is an owner decision (see the end of this file).
+- The Stage 2B bootstrap calibration simulation (scripts, results, corrections) is on the separate, unmerged branch `ami-stage2b-bootstrap-calibration` of this repository (latest reported commit `675358f`, two documentation/simulation commits on top of `main`; not re-verified in this editing session). It does not change `main` or this branch.
+- This documentation branch (`ami-master-plan-skills-integration`) is separate. No branch is merged and none is owner-approved.
 - GLM's M15-vs-H1 work was not available in either repository. It is recorded in the research register as reported, not verified.
 
 ## Roadmap
@@ -17,7 +19,7 @@ AMI should understand the market well enough to know when it has a meaningful op
 |---|---|---|---|---|
 | 1 | Research foundation (analysis skills, methodology) | COMPLETE in `bot-contest` (70 tests, 7 injected mutations caught, independently reviewed). Not present in this repo | Decide how to bring the corrected package here | Owner |
 | 2A | Evidence foundation | IN PROGRESS. Phase 1 COMPLETE (ledger, feature capture, freshness, spread audit, verdict fix; 56 research tests). Phase 2 (regime study) NOT STARTED beyond design. Phase 3 (paper risk layer) NOT STARTED | Owner decides order | Owner |
-| 2B | Timeframe and information validation (M15 vs H1) | EXPLORATORY. Reported results not reproduced by Claude; no approved pre-registration | Independent review of bootstrap inference; decide if a confirmatory study is justified; pre-register first | Owner |
+| 2B | Timeframe and information validation (M15 vs H1) | **EXPLORATORY ONLY — NOT VALIDATED.** The original bootstrap p-values (0.01105 and 0.0094) are withdrawn as significance evidence because the procedure was found miscalibrated in simulation. No replacement test is approved. M15 has no operational or trading authority | Decide whether a confirmatory study is justified; any such study needs a pre-registered, simulation-calibrated statistical procedure | Owner |
 | 3 | Market understanding | NOT STARTED | Per-capability hypothesis, data, tests, limits | Owner |
 | 4 | Context and opportunity intelligence (scanner, events) | NOT STARTED | After 3 | Owner |
 | 5 | Strategy suitability and decision intelligence | NOT STARTED | After 3 and 6 evidence | Owner |
@@ -25,11 +27,11 @@ AMI should understand the market well enough to know when it has a meaningful op
 | 7 | Controlled paper trading and forward observation | NOT STARTED | Needs validated stages above | Owner |
 | 8 | Execution readiness assessment | NOT STARTED, BLOCKED until 7 and real cost evidence | Separate formal review | Owner |
 
-M5 research: AWAITING APPROVAL and its gate is **closed**. Passing a stage never authorises the next.
+Regime-recognition research: NOT STARTED and NOT APPROVED (no stage or name has been approved for it). M5 research: AWAITING APPROVAL and its gate is **closed**. Passing a stage never authorises the next.
 
 ## Recommended development order
 1. Evidence and data quality (finish 2A; keep freshness and the ledger central).
-2. Information validation (2B), done properly: written pre-registration, causal timestamps, out-of-sample only.
+2. Information validation (2B), done properly: written pre-registration, causal timestamps, out-of-sample only, and a statistical procedure calibrated by simulation before use (a longer sample alone does not validate a method).
 3. Market-state understanding (stage 3), small set of defined descriptors, each with a hypothesis.
 4. **Risk and decision gate design before scenario analysis** (a change from your preference list, which has scenario analysis first): the gate is cheap, fails closed, and gives AMI its abstention rules before anything is built that could suggest a trade. Scenario analysis follows.
 5. Event and context intelligence, then opportunity scanning (both need data AMI does not hold yet: calendars and news).
