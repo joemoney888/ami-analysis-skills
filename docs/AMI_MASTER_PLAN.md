@@ -92,6 +92,19 @@ The earlier repository snapshot (8 Dec 2026) reported:
 
 Do not assume code, data, tests or research exist in this repository merely because they are described in a plan. Distinguish this repository from `joemoney888/bot-contest` and from `joemoney888/index`. Do not change either other repository unless the owner explicitly authorises it.
 
+## 6A. Repository responsibilities and AI development skills
+
+The AMI project uses two coordinated repositories with distinct responsibilities:
+
+- **`ami-analysis-skills`** is the authority for the AMI master plan, architecture, governance, specifications, research/analysis skills and AI development skills.
+- **`bot-contest`** holds the trading-system implementation, including trading-rule code, strategy components, evidence/research implementation and tests.
+
+These are parts of one AMI project, not competing projects. Code and skills must follow this master plan. The skills repository may contain specialist development instructions that guide an AI to create or modify code in `bot-contest`.
+
+A dedicated **trading-rule code-development skill** is an intended capability of `ami-analysis-skills`. It should help an authorised AI contributor understand the existing code, design a rule, implement it in the appropriate place in `bot-contest`, add tests and report evidence and limitations.
+
+The skill itself grants no repository write permission or implementation authority. Each code change still requires explicit task-specific authorisation, an approved working branch and the applicable tests/review. A newly written or tested rule is not automatically approved, promoted, activated or deployed. Research/evidence approval, risk approval, integration and execution permissions remain separate.
+
 ## 7. Evidence, testing and research rules
 
 - Distinguish design, implementation, unit tests, integration tests, simulation, historical reconstruction, backtest, paper-shadow and prospective observation.
