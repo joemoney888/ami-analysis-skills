@@ -220,3 +220,43 @@ After those owner decisions are recorded, prepare a separate implementation prop
 **Scope:** The owner accepts the overall AMI-CRS-001 v1.2 direction and agrees to proceed to detailed owner decisions, with the amendments and unresolved items in this document retained as tracked work.
 
 **Not included:** This decision is not approval of every unresolved technical parameter, not closure of I2 or I4, and not implementation, integration, research, data-collection, prospective-capture, broker or trading authorisation.
+
+
+## 14. Owner decision — repository responsibilities and code-development skill
+
+**Decision:** APPROVED on 9 December 2026.
+
+The owner approves the following division of responsibility:
+
+| Repository | Canonical responsibility |
+|---|---|
+| `ami-analysis-skills` | AMI master plan, architecture, governance, specifications, research/analysis skills and AI development skills that guide work on AMI. |
+| `bot-contest` | Trading-system implementation: trading rules, strategy code, research/evidence implementation, tests and related software. |
+
+This division does not make the repositories independent projects. Both serve the same AMI master plan and must not develop competing AMI architectures or objectives.
+
+### Trading-rule code-development skill
+
+The owner specifically approves the architectural requirement that `ami-analysis-skills` contain a specialist skill for developing and extending trading rules in `bot-contest`.
+
+The intended skill should guide an AI contributor to:
+
+1. Read the canonical AMI master plan and relevant governance/specifications before work.
+2. Understand the existing trading-system architecture and rule interfaces in `bot-contest`.
+3. Design a proposed rule with explicit hypothesis, market conditions, entry, exit, invalidation, costs and risk assumptions.
+4. Implement approved rule changes in the appropriate `bot-contest` code location.
+5. Add or update tests and preserve traceability to the rule version and originating specification.
+6. Run only the tests and research explicitly authorised for that task.
+7. Report changed files, branch and commit, tests, evidence, limitations and any unresolved risks.
+
+### Mandatory controls
+
+- The skill is a development-time tool; it is not itself an autonomous trading strategy or runtime execution permission.
+- It must not write to `bot-contest`, create commits or open integration changes unless the task has explicit implementation authorisation.
+- Work should be isolated on an approved feature branch; no direct changes to protected/default branches.
+- It must not silently activate, promote or deploy a new trading rule.
+- Strategy evaluation, evidence requirements, risk approval, integration and any broker/execution authority remain separate gates.
+- Every handover must include the canonical AMI master-plan reference and report the exact commit used.
+- If existing code conflicts with the master plan or the proposed rule cannot be implemented safely, stop and report the conflict rather than inventing a parallel architecture.
+
+**Scope of this decision:** Approval of repository responsibilities and the requirement/design direction for the development skill. It does not authorise implementing the skill, changing `bot-contest` code, running experiments, collecting data, integrating branches, changing trading configuration or enabling execution.
