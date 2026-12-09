@@ -1,49 +1,167 @@
-# AMI master plan (single source of truth)
+# AMI master plan — single source of truth
 
-AMI = Adaptive Market Intelligence. This file says where the project is, what comes next, and what needs the owner's approval. Other documents: [architecture](AMI_ARCHITECTURE.md), [skills catalogue](AMI_SKILLS_CATALOGUE.md), [research register](AMI_RESEARCH_REGISTER.md), [governance](AMI_GOVERNANCE.md), [changelog](AMI_CHANGELOG.md), [third-party notices](../THIRD_PARTY_NOTICES.md).
+**AMI = Artificial Money Intelligence.**
 
-Status labels: COMPLETE, IN PROGRESS, EXPLORATORY, AWAITING APPROVAL, NOT STARTED, BLOCKED. A written design is never COMPLETE.
+AMI is intended to become an intelligent, automated **trading management system**. Research, analysis and testing are supporting capabilities: they exist to help AMI understand markets, discover and evaluate strategies, make trading decisions, manage positions and protect its trading account. They are not the end product.
 
-## What AMI is for
-AMI should understand the market well enough to know when it has a meaningful opportunity, when it does not, and when to do nothing. It listens to a noisy trading floor and tries to find the few conversations that matter. It does not claim to predict markets. Abstaining is a valid, successful outcome. Nothing here authorises trading.
+This document is the single source of truth for AMI's purpose, capabilities, roadmap, status and approval boundaries. Every LLM, developer and reviewer working on AMI must read it before starting work and use it when reporting, designing, coding or testing.
 
-## Where the repositories actually stand (checked 8 Dec 2026)
-- This repository (`ami-analysis-skills`, branch `main`, commit `f92c29a`) holds only the **early** analysis-skills package (10 unit tests, which pass). It does **not** contain the Stage 0.6 corrections, the Stage 2A evidence ledger or any Stage 2B material.
-- Those live in the `bot-contest` repository: Stage 0.6 corrections `463d2751` / `bd11bd47` (branch `ami-analysis-skills-corrections`), Stage 2A Phase 1 `be918ca1` (branch `ami-stage2-evidence-foundation`). Neither branch is merged. How the two repositories should be reconciled is an owner decision (see the end of this file).
-- The Stage 2B bootstrap calibration simulation (scripts, results, corrections) is on the separate, unmerged branch `ami-stage2b-bootstrap-calibration` of this repository (latest reported commit `675358f`, two documentation/simulation commits on top of `main`; not re-verified in this editing session). It does not change `main` or this branch.
-- This documentation branch (`ami-master-plan-skills-integration`) is separate. No branch is merged and none is owner-approved.
-- GLM's M15-vs-H1 work was not available in either repository. It is recorded in the research register as reported, not verified.
+**Status labels:** COMPLETE, IN PROGRESS, EXPLORATORY, AWAITING APPROVAL, NOT STARTED, BLOCKED. A written design is never COMPLETE. A test passing does not by itself establish trading value or authorise deployment.
 
-## Roadmap
-| Stage | Name | Status | Next step | Gate |
-|---|---|---|---|---|
-| 1 | Research foundation (analysis skills, methodology) | COMPLETE in `bot-contest` (70 tests, 7 injected mutations caught, independently reviewed). Not present in this repo | Decide how to bring the corrected package here | Owner |
-| 2A | Evidence foundation | IN PROGRESS. Phase 1 COMPLETE (ledger, feature capture, freshness, spread audit, verdict fix; 56 research tests). Phase 2 (regime study) NOT STARTED beyond design. Phase 3 (paper risk layer) NOT STARTED | Owner decides order | Owner |
-| 2B | Timeframe and information validation (M15 vs H1) | **EXPLORATORY ONLY — NOT VALIDATED.** The original bootstrap p-values (0.01105 and 0.0094) are withdrawn as significance evidence because the procedure was found miscalibrated in simulation. No replacement test is approved. M15 has no operational or trading authority | Decide whether a confirmatory study is justified; any such study needs a pre-registered, simulation-calibrated statistical procedure | Owner |
-| 3 | Market understanding | NOT STARTED | Per-capability hypothesis, data, tests, limits | Owner |
-| 4 | Context and opportunity intelligence (scanner, events) | NOT STARTED | After 3 | Owner |
-| 5 | Strategy suitability and decision intelligence | NOT STARTED | After 3 and 6 evidence | Owner |
-| 6 | Scenario, risk and position analysis | NOT STARTED | Paper-only design | Owner |
-| 7 | Controlled paper trading and forward observation | NOT STARTED | Needs validated stages above | Owner |
-| 8 | Execution readiness assessment | NOT STARTED, BLOCKED until 7 and real cost evidence | Separate formal review | Owner |
+## 1. The AMI vision
 
-Regime-recognition research: NOT STARTED and NOT APPROVED (no stage or name has been approved for it). M5 research: AWAITING APPROVAL and its gate is **closed**. Passing a stage never authorises the next.
+AMI's purpose is to find, evaluate and manage trading opportunities across the markets, every trading day, while protecting the capital that allows it to continue operating.
 
-## Recommended development order
-1. Evidence and data quality (finish 2A; keep freshness and the ledger central).
-2. Information validation (2B), done properly: written pre-registration, causal timestamps, out-of-sample only, and a statistical procedure calibrated by simulation before use (a longer sample alone does not validate a method).
-3. Market-state understanding (stage 3), small set of defined descriptors, each with a hypothesis.
-4. **Risk and decision gate design before scenario analysis** (a change from your preference list, which has scenario analysis first): the gate is cheap, fails closed, and gives AMI its abstention rules before anything is built that could suggest a trade. Scenario analysis follows.
-5. Event and context intelligence, then opportunity scanning (both need data AMI does not hold yet: calendars and news).
-6. Strategy suitability, only with out-of-sample evidence that regimes are recognisable in real time.
-7. Paper trading and forward observation.
-The external skills review does not override these research priorities.
+AMI must not become trapped by a small collection of fixed strategies. It must be able to recognise when its current trading rules do not fit market conditions, discover alternative strategies, evaluate them properly and select suitable approaches when they have earned approval.
 
-## Approval gates (all need the owner)
-New data collection; any new test or study (needs a question and written pre-registration); M5; changing strategies or paper-trading behaviour; any broker, credential or paid service; merging to `main`; anything that could place an order.
+The intended daily operating ambition is active market participation: AMI should scan its available markets and search for suitable opportunities every trading day. If its current strategies cannot identify an opportunity, that is a capability gap to investigate—not a reason to stop looking. AMI must broaden its analysis and strategy coverage. It must not manufacture a trade or bypass a genuine data, risk, account or operational safety block merely to meet a daily target. Any day without a trade should have a clear, recorded explanation and be treated as an outcome to review, not an automatic success.
 
-## Rules for every LLM working on AMI
-1. Read this plan first. 2. Check the current repository and branch. 3. Check the research register. 4. Do not assume an earlier LLM's conclusions are right. 5. Separate observed results from hypotheses. 6. Separate exploratory from confirmatory findings. 7. Never invent test results or claim an unrun test passed. 8. Record any protocol change made after seeing results. 9. No new tests without a defined question and approval. 10. No new data collection without approval. 11. No M5 without explicit approval. 12. Do not change broker settings or trading configuration. 13. Do not enable live or autonomous trading. 14. Do not overwrite existing research or evidence. 15. Record changes, commits, test results and limitations. 16. If unsure, stop and ask.
+AMI is not expected to predict every market move. It is expected to keep searching, evaluating, adapting and managing risk intelligently.
 
-## Open decisions for the owner
-See the final section of [AMI_RESEARCH_REGISTER.md](AMI_RESEARCH_REGISTER.md) and the end of the changelog entry.
+## 2. Core capabilities AMI must have
+
+1. **Market data and operational foundations** — reliable instrument information, market data, timestamps, trading sessions, costs, data-quality checks and operational monitoring.
+2. **Market intelligence** — understand price behaviour, trends, ranges, volatility, support/resistance, breakouts, false breakouts, retests, reversals and structural transitions.
+3. **Market scanners** — continuously scan the available instruments and timeframes for developing activity and potential opportunities; explain why instruments are included or excluded.
+4. **News and event intelligence** — monitor relevant financial news, economic calendars and scheduled events; assess relevance, source reliability, timing and potential market impact.
+5. **Strategy discovery and adaptation** — identify when existing rules do not fit; discover new strategies and combinations of rules; evaluate, compare, select, monitor, improve, replace or retire strategies.
+6. **Trading intelligence and opportunity selection** — evaluate and rank opportunities across instruments and strategies, compare reward and risk, identify conflicts and decide what action is appropriate.
+7. **Trade management** — manage the complete trade lifecycle: entry, position sizing, stops, targets, monitoring, adjustments, invalidation and exit.
+8. **Risk and account protection** — manage per-trade, instrument, correlated and total exposure; account limits; operational failures; and conditions that require blocking or stopping activity.
+9. **Learning and performance improvement** — record decisions and outcomes, evaluate strategy and execution performance, investigate losses and missed opportunities, and improve using reliable evidence.
+10. **Controlled validation and execution readiness** — verify components in isolated tests and paper environments before any separately authorised live capability.
+
+These are connected capabilities of one trading system, not separate end products. Research and evidence controls support the capabilities above.
+
+## 3. Intended development roadmap
+
+The order below is the target product roadmap. It is not a claim that the work is complete, nor permission to start a gated activity. Dependencies and owner approvals still apply.
+
+| Phase | Capability / outcome | Current status |
+|---|---|---|
+| 0 | Establish reliable foundations: repository/evidence integrity, data quality, provenance, operational controls | IN PROGRESS; see Stage 2A and repository reconciliation notes below |
+| 1 | Market data and instrument foundations | PARTLY BUILT / IN PROGRESS; verify each source and instrument before use |
+| 2 | Market understanding: price behaviour, market structure, volatility and changing conditions | NOT STARTED as a validated capability; no unapproved regime research |
+| 3 | Market scanners and opportunity detection across instruments/timeframes | NOT STARTED |
+| 4 | News and economic-event intelligence | NOT STARTED; approved data sources are not yet established |
+| 5 | Strategy discovery, suitability and adaptation | NOT STARTED as an operational capability; strategy selection must not rely on hindsight |
+| 6 | Trading intelligence: compare opportunities and make explainable decisions | NOT STARTED |
+| 7 | Trade management and independent risk/account protection | NOT STARTED as an integrated operational system; paper-only design work must be labelled accurately |
+| 8 | Learning, performance monitoring and controlled paper trading | NOT STARTED as a complete operating capability |
+| 9 | Execution-readiness assessment | NOT STARTED and BLOCKED until prior capabilities, cost evidence, safeguards and formal review are sufficient |
+| 10 | AMI philosophy | DEFERRED until the other core system capabilities have been built; then develop and add it as a guiding layer |
+
+Research, testing, evidence integrity and independent review are supporting workstreams throughout the roadmap. They must serve the development of AMI as a trading management system and must not displace that purpose.
+
+## 4. Strategy discovery and daily opportunity search
+
+Strategy discovery and adaptation is a core AMI capability, not an optional future extra.
+
+AMI should be able to:
+- recognise market behaviours and conditions using information available at the time;
+- identify where current strategies are unsuitable, unavailable or deteriorating;
+- search for alternative trading approaches and rule combinations;
+- document each candidate's hypothesis, entry/exit rules, instruments, timeframe, costs, risks and intended market conditions;
+- evaluate candidates without leaking holdout information or repeatedly selecting on the same evidence;
+- compare candidates against sensible baselines and existing strategies;
+- promote, monitor, pause, improve, replace or retire strategies through controlled approval gates;
+- keep scanning and searching when one strategy family does not fit.
+
+A new idea is not automatically a deployable strategy. It must earn confidence through appropriate evidence and pass risk and operational controls before it can receive trading authority. Discovery, evaluation, approval and execution remain separate steps.
+
+## 5. News and market scanners
+
+Scanners and news intelligence are explicit roadmap capabilities:
+- Scanners cover the approved instrument universe and relevant timeframes, not just one favoured symbol or pattern.
+- Scanner outputs are opportunities to investigate, not automatic trade instructions.
+- News/event intelligence records source, publication/event time, relevance, confidence and whether information was knowable at the decision time.
+- Confirmed facts, estimates and speculation must remain distinguishable.
+- No new data provider, subscription, collection or refresh is permitted without owner approval.
+
+## 6. Current repository position and existing work
+
+Repository: `joemoney888/ami-analysis-skills`.
+
+This master-plan documentation is on branch `ami-master-plan-skills-integration`. It is a documentation branch and is not merged or owner-approved as a production baseline unless the owner separately approves it.
+
+The earlier repository snapshot (8 Dec 2026) reported:
+- `main` at `f92c29a` held the early analysis-skills package (10 unit tests).
+- Corrected analysis work and Stage 2A evidence-foundation work were reported in separate, unmerged branches of `bot-contest`.
+- Stage 2B bootstrap calibration work was reported on a separate, unmerged branch of this repository. Its results are exploratory only; the original significance outputs were withdrawn and no replacement statistical procedure was approved.
+- The repository/branch facts are historical snapshots, not live verification. LLMs must check the current branch, commit and files before relying on them.
+
+Do not assume code, data, tests or research exist in this repository merely because they are described in a plan. Distinguish this repository from `joemoney888/bot-contest` and from `joemoney888/index`. Do not change either other repository unless the owner explicitly authorises it.
+
+## 7. Evidence, testing and research rules
+
+- Distinguish design, implementation, unit tests, integration tests, simulation, historical reconstruction, backtest, paper-shadow and prospective observation.
+- Report only tests actually run, with command/workflow, commit, result and limitations where available.
+- Never invent results, imply an unrun test passed, or describe exploratory findings as validated.
+- Preserve holdouts and prevent leakage, hindsight selection and unrecorded repeated testing.
+- Record data source, timestamps, costs, assumptions, exclusions and provenance.
+- A strategy's historical performance does not guarantee future performance.
+- A strategy or scanner alert is not automatically a trade recommendation.
+- No candidate receives trading authority merely because a backtest or review is positive.
+- A written design or passing unit tests do not make a capability production-ready.
+
+The detailed evidence requirements and historical findings are maintained in `AMI_RESEARCH_REGISTER.md`. The module-level specifications and status are maintained in `AMI_SKILLS_CATALOGUE.md`.
+
+## 8. Owner approval and safety boundaries
+
+The following require explicit written owner approval before action:
+- any new data collection, refresh, provider, subscription or paid service;
+- any new experiment, study, backtest campaign or candidate search not already authorised;
+- M5 research (currently closed) or any other gated timeframe/research programme;
+- changes to trading strategies, paper-trading behaviour, trading configuration, collection schedules or workflows;
+- broker access, credentials or connection;
+- any action that could place, modify or cancel an order;
+- enabling autonomous or live trading;
+- merging branches or changing protected/default branches.
+
+Approval for one step is not approval for the next. Documentation work on this branch does not authorise code changes, experiments, collection or trading. Do not change `main`, repository protections or `path-guard.yml` without explicit approval.
+
+Risk controls must fail safely. Missing, stale, contradictory or unverified critical data must be visible and must not silently become a valid input. A safety block is not an excuse for poor strategy coverage; it is a distinct operational condition that must be reported and investigated.
+
+## 9. Rules for every LLM and contributor working on AMI
+
+Before any work:
+1. Read this master plan first.
+2. Read `AMI_GOVERNANCE.md` and the relevant parts of `AMI_ARCHITECTURE.md` and `AMI_SKILLS_CATALOGUE.md`.
+3. Read `AMI_RESEARCH_REGISTER.md` before discussing or changing research/evidence.
+4. Check the live repository, branch, commit and relevant files. Do not rely on stale handovers.
+5. Confirm the exact task and its approval status. If approval is missing, stop at review/design and ask.
+6. Do not assume another LLM's claims are correct; independently verify material claims where possible.
+
+Every report, handover, coding task and test report must state:
+- which AMI capability and roadmap phase it serves;
+- repository, branch and starting/ending commit;
+- exact files changed (or confirm read-only);
+- work performed and work deliberately not performed;
+- tests/commands actually run and their results;
+- evidence class, data provenance and limitations where relevant;
+- outstanding defects, dependencies, risks and owner decisions;
+- whether the result is design-only, implemented, tested, validated, approved or operational.
+
+Never:
+- claim work is complete because a document or design exists;
+- invent test results or repository facts;
+- overwrite or silently alter existing evidence;
+- start unapproved research or data collection;
+- change broker settings or trading configuration;
+- enable broker access, order placement, live trading or autonomous execution;
+- treat lack of a signal from one strategy as proof that no market opportunity exists;
+- force a trade, bypass risk controls or conceal a no-trade day.
+
+If a daily opportunity search produces no eligible trade, report what markets and strategies were searched, what was found, the specific reason no trade qualified, whether the cause was a safety block or a strategy/coverage gap, and what investigation is proposed. Do not describe an unexplained failure to find opportunities as normal success.
+
+If unsure, stop and ask the owner.
+
+## 10. Philosophy — deliberately deferred
+
+AMI's formal philosophy is a planned final addition, after the other core capabilities have been built. It will define the system's guiding beliefs and principles about markets, opportunity, risk, capital, adaptation, learning and decision-making.
+
+Do not allow philosophy drafting to delay the core build. Do not invent or prematurely declare the final philosophy. Preserve relevant owner-approved principles for that later phase.
+
+## 11. Open owner decisions
+
+Existing unresolved repository, research and evidence decisions remain listed in the final section of `AMI_RESEARCH_REGISTER.md` and the relevant changelog entries. New decisions must be recorded clearly with the question, options, consequences and approval status. Never convert a recommendation into an owner decision without explicit confirmation.
