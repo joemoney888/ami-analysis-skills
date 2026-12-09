@@ -1,22 +1,60 @@
-# AMI architecture (design; mostly not built)
+# AMI architecture — intended trading management system
 
-Five layers. Information flows downward only through evidence and risk controls; no layer may bypass them. Status of each module: see the [skills catalogue](AMI_SKILLS_CATALOGUE.md). Nothing here authorises execution.
+**AMI = Artificial Money Intelligence.** This architecture describes the intended automated trading management system. Research, analytics and evidence controls support the system; they are not its purpose.
 
-| Layer | Responsibility | Today |
-|---|---|---|
-| 1 Market data and evidence | Bars, timeframes, bid/ask where available, quality, timestamps, provenance, freshness, append-only evidence ledger | Partly built in `bot-contest` (ledger, freshness gate). Spread history does not exist: one bid/ask snapshot only |
-| 2 Market intelligence | Scanner, event/context, market state, volatility, cross-market and timeframe relationships | Early analysis functions only. Scanner and events NOT STARTED |
-| 3 Analysis and scenario engine | Historical comparison, regime analysis, hypothesis tests, uncertainty, baselines, out-of-sample evaluation | EXPLORATORY research only |
-| 4 Decision and risk | Opportunity assessment, strategy suitability, risk, exposure, explanations, act / wait / abstain | NOT STARTED (a paper-only risk gate is designed, unbuilt) |
-| 5 Human and execution boundary | Explanations, alerts, explicit approval, permissions, execution kept separate | NOT STARTED. No execution capability exists or is authorised |
+The architecture is capability-based. Components may be developed in stages, but information and authority must pass through explicit data-quality, evidence, decision and risk boundaries. Nothing in this document authorises broker access, order placement or live trading.
 
-Eight responsibilities stay separate (each its own module with its own tests): market intelligence, regime classification, strategy registry, operating profiles, strategy selection, risk management, trade management, performance evaluation. A selector must never pick a strategy just because it did well recently, and every strategy or selector variant counts toward the multiple-testing burden.
+| Layer | Responsibility | Intended outcome | Current position |
+|---|---|---|---|
+| 1. Market data and operational foundations | Instruments, bars/quotes, sessions, timestamps, costs, data quality, provenance, freshness and system health | Trustworthy, time-correct inputs | Partly built in separate `bot-contest` work; verify live state |
+| 2. Market intelligence | Price behaviour, market structure, trends, ranges, volatility, support/resistance, breakouts, false breaks, retests and transitions | Understand what markets are doing | Not a validated operational capability |
+| 3. Scanning and context intelligence | Broad market scanners, instrument/timeframe coverage, news and economic events | Find developing activity and explain why it matters | Not started; approved news/calendar sources not established |
+| 4. Strategy discovery and registry | Strategy hypotheses, rule definitions, discovery, evaluation, versioning, suitability and lifecycle | Find alternatives when current rules do not fit | Not started as an operational capability |
+| 5. Trading intelligence and opportunity selection | Compare opportunities, strategy fit, expected reward/risk, conflicts and decision explanations | Select appropriate actions across the available universe | Not started |
+| 6. Trade and risk management | Entry, sizing, stops, targets, monitoring, adjustment, exit, exposure and account safeguards | Manage the complete position lifecycle and protect capital | Not started as an integrated operational system |
+| 7. Learning and performance | Decision/trade records, attribution, strategy monitoring, diagnostics and controlled improvement | Identify strengths, weaknesses and adaptation needs | Not started as a complete capability |
+| 8. Validation and execution boundary | Unit/integration/simulation/paper validation, permission checks, explicit owner approval and broker boundary | Demonstrate readiness without accidental execution | Execution not authorised; no live capability assumed |
 
-## Boundaries
-- Research and observation, analysis and recommendation, risk approval, explicit user authorisation, and execution are five separate steps. A recommendation is not an approval; a risk PASS is not an authorisation.
-- Every ledger record carries `authorisation: none` unless the owner has authorised otherwise in writing.
-- Incomplete bars never create confirmed states: a developing observation is labelled as such. All timeframes use one convention: a bar's information is available only at its **close** time.
-- A scanner alert is not a trade signal. A scenario result is not a prediction.
-- Scenario engine rule: sample **blocks** of history (preserving sequence and volatility clustering) and state assumptions and sample size. Independent resampling of single candles is not acceptable.
-- The risk gate returns PASS, BLOCK or INSUFFICIENT-EVIDENCE; unset limits mean BLOCK, never a default.
-- Spread and cost: until historical bid/ask and commission data exist, any cost figure is an assumption and must be labelled so.
+## Core operating loop
+
+1. Observe approved market data and verify its quality and timing.
+2. Scan the available market universe and relevant timeframes.
+3. Interpret price behaviour, market structure, news and scheduled events.
+4. Generate and compare candidate opportunities from suitable strategies.
+5. If existing strategies do not fit, identify the coverage gap and use the separately governed strategy-discovery process to investigate alternatives.
+6. Evaluate each candidate against evidence, costs, reward/risk, portfolio exposure and owner-approved limits.
+7. Pass an eligible decision to the trade-management component.
+8. Manage an authorised position through entry, monitoring, adjustment and exit.
+9. Record the decision, evidence, execution assumptions/results and outcome.
+10. Monitor performance and identify where strategy or system improvement is needed.
+
+The daily operating ambition is to search actively and seek suitable market participation every trading day. A lack of output from one strategy is not proof that no opportunity exists. An unexplained no-trade day is a diagnostic signal. Genuine data, account, operational or risk blocks must nevertheless stop unsafe actions and be reported distinctly. No trade is forced and no safety control is bypassed.
+
+## Authority boundaries
+
+Keep these distinct:
+- observation and scanning;
+- research and strategy discovery;
+- recommendation and opportunity ranking;
+- risk approval;
+- explicit owner authorisation;
+- broker execution.
+
+A scanner alert is not a trade instruction. A research result is not strategy approval. A risk PASS is not owner authorisation. A recommendation is not an order. No module may bypass the execution boundary.
+
+## Cross-cutting requirements
+
+- Every decision uses only information knowable at its decision time.
+- Incomplete bars are not treated as completed observations.
+- Stale, missing, contradictory or unverified critical data is surfaced and handled safely.
+- News records distinguish source, publication/event time, relevance and confirmed versus speculative information.
+- Strategy versions, rule changes, candidate evaluations and approvals are traceable.
+- Costs are measured, modelled or assumed explicitly; never blur the categories.
+- Portfolio risk includes overlapping positions and correlated exposure.
+- All consequential decisions and trade lifecycle events are recorded.
+- New strategy candidates do not receive trading authority simply because they were discovered or backtested.
+- Research and validation must avoid leakage, hindsight selection and unrecorded repeated testing.
+
+## Philosophy
+
+The formal AMI philosophy is deliberately deferred until the other core capabilities have been built. When developed, it will guide the whole system; it is not a prerequisite for beginning the technical foundations.
