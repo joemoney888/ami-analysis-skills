@@ -1,8 +1,8 @@
 # AMI Market Knowledge Master Catalogue
-## Trading models and strategy families — working draft v0.1
+## Market foundations, intelligence, trading models and management — working draft v0.2
 
 **Project:** Artificial Money Intelligence (AMI)  
-**Status:** WORKING DRAFT — for owner review; not an approved strategy list  
+**Status:** WORKING DRAFT v0.2 — expanded knowledge architecture; not an approved strategy list or operational capability  
 **Repository:** `joemoney888/ami-analysis-skills`  
 **Branch:** `ami-master-plan-skills-integration`  
 **Canonical master plan:** [docs/AMI_MASTER_PLAN.md](AMI_MASTER_PLAN.md)  
@@ -532,12 +532,277 @@ When a new model or family is proposed:
 9. Preserve negative and inconclusive results and link candidate versions.
 10. Review the taxonomy periodically for missing families, new market structures and AMI-discovered behaviours.
 
-## 9. Current status and next work
 
-- **Catalogue status:** WORKING DRAFT v0.1.
-- **Market knowledge capability:** NOT STARTED as a validated operational capability.
-- **AMD detector:** NOT SPECIFIED / NOT IMPLEMENTED.
+
+## 9. v0.2 knowledge architecture and capability domains
+
+This section adds the missing knowledge domains identified by the independent reviews. The A–X trading-family inventory above is retained; it is not deleted or treated as a ceiling. The six layers organise the whole catalogue and map market foundations, behaviours, trading methods, management and AMI's learning capabilities.
+
+### 9.1 Layer 1 — Market foundations: how markets work
+
+AMI must understand the market and instrument it is analysing before interpreting a pattern or selecting a strategy.
+
+**Participants and incentives**
+- Exchanges and other trading venues; brokers and CFD providers; banks; dealers; market makers; liquidity providers; asset managers; hedge funds; pension funds; proprietary firms; corporations; central banks; sovereign entities; retail participants.
+- Their different mandates, constraints, horizons, funding needs, hedging needs and incentives.
+- Principal versus agency execution, internalisation, broker counterparty models, conflicts of interest and the limits of inferring participant identity from price.
+- The distinction between an exchange-traded order book and a broker's OTC or synthetic CFD price stream.
+
+**Venue and market mechanics**
+- Order matching, price-time and other priority rules, auctions, continuous trading, tick sizes, minimum price increments, lot sizes, price limits, halts, circuit breakers, short-sale restrictions and venue-specific rules.
+- Centralised versus fragmented markets, lit versus off-exchange trading, OTC markets, clearing, settlement and counterparty risk.
+- Opening/closing auctions, futures settlement, fixing windows, expiry, delivery and roll mechanics.
+- Trading calendars, holidays, early closes, maintenance periods, session overlaps and daylight-saving transitions.
+
+**Instrument mechanics**
+- Cash equities, ETFs, indices, futures, options, FX spot/forwards, bonds, rates, commodities, CFDs, spread bets, crypto spot, futures and perpetual swaps.
+- Contract multiplier, point/tick value, lot size, quote and settlement currency, minimum order size, margin, leverage, financing, swaps, borrow, dividends, distributions, corporate actions, expiry, roll and cash adjustments.
+- Differences between an index value, cash index, ETF, futures contract and broker CFD referencing the same underlying market.
+- Instrument-specific stop-distance, order-size, trading-hour and margin rules. Never assume a model transfers unchanged between instruments or brokers.
+
+**Data semantics and provenance**
+- Bid, ask, mid, last, mark, index and settlement prices; OHLC construction; tick volume versus exchange volume, consolidated volume and actual traded volume.
+- Timestamp conventions, time zones, daylight-saving changes, event time versus publication time, bar close time, delayed data, missing intervals, duplicate ticks, bad ticks and vendor differences.
+- Revised versus point-in-time data, survivorship, corporate-action adjustments, futures continuous-contract construction and roll adjustments.
+- Data granularity, latency, historical depth, licensing, availability, reliability and update frequency.
+- Every model must state which exact fields it needs and what cannot be inferred from its source.
+
+**Costs, liquidity and constraints**
+- Spread, commission, financing/swap, borrow, slippage, market impact, partial fills, rejection, requotes and execution delay.
+- Liquidity by session, depth, volatility and order size; spread widening around news, rollover and market closures.
+- Broker-specific dealing rules, margin changes, stop-out, guaranteed-stop terms where applicable, negative-balance rules and operational restrictions.
+- Regulatory, legal and conduct constraints. AMI must not use or recommend spoofing, layering, wash trading, front-running, insider information, market manipulation or breach of broker/venue rules.
+
+### 9.2 Layer 2 — Market behaviour and intelligence
+
+This layer describes what the market is doing, without prematurely deciding what trade to place.
+
+- Market structure and price behaviour: directional trends, swings, higher highs/lows, lower highs/lows, ranges, balance, channels, support/resistance, breakouts, failed breakouts, retests, reversals, gaps and structural transitions.
+- Auction behaviour: acceptance, rejection, value migration, excess, balance, imbalance and failed auction.
+- Volatility: level, clustering, compression, expansion, jumps, intraday seasonality, volatility-of-volatility and changing liquidity.
+- Momentum and participation: acceleration, deceleration, breadth, divergence, volume participation and order-flow evidence where available.
+- Market regimes: trend, range, high/low volatility, high/low liquidity, event-driven, transitional, mixed and uncertain states. Regimes may overlap; AMI must be able to report uncertainty rather than force every market into one label.
+- Intermarket and macro context: rates, yields, currencies, credit, commodities, equity indices, volatility products, central-bank policy and economic events.
+- Sentiment and positioning: source-aware surveys, COT, ETF/fund flows, options positioning, retail positioning and news/social measures, with publication lags and representativeness limits.
+- Session and calendar context: overnight inventory, opening/closing behaviour, session overlap, fixing, expiry, holidays, rebalancing and daylight-saving effects.
+
+**Regime and suitability record**
+For each regime or condition, document:
+1. Observable variables and exact calculation.
+2. Data source, granularity and decision-time availability.
+3. Detection and transition rules, including an uncertain/unknown state.
+4. Persistence, transition frequency and time-decay assumptions.
+5. Strategies expected to suit, fail or require caution in that condition.
+6. Evidence class, sample size, uncertainty and known failure cases.
+
+The condition-to-strategy map is a hypothesis and decision aid, not a guarantee. A strategy may be suitable only within a measurable subset of conditions.
+
+### 9.3 Layer 3 — Trading approaches, models and tools
+
+The original A–X families remain the primary inventory. The following explicit additions and definitions apply.
+
+**Classical schools and pattern vocabularies**
+- Wyckoff schematics and events: springs, upthrusts, signs of strength/weakness, last points of support/supply, tests and re-accumulation/re-distribution.
+- Dow Theory, Elliott Wave, Gann methods, Ichimoku, Darvas, point-and-figure, pivot methods, candlestick pattern families and classical chart formations.
+- Treat schools as vocabularies and candidate model families. Record competing interpretations, objective pivot/level rules, confirmation, invalidation and hindsight risks.
+
+**Harmonic analysis**
+- ABCD, Gartley, Bat, Butterfly, Crab, Deep Crab, Shark and Cypher patterns.
+- Define pivot selection, Fibonacci ratio ranges and tolerances, pattern completion zone, confirmation, invalidation, maximum completion delay and incomplete/failed pattern handling.
+- Specify whether pivots are confirmed only after later bars; a detector must not backdate a pivot or use future bars at the decision time.
+- A geometric completion is not proof of reversal or predictive value.
+
+**Momentum and indicator tools**
+- RSI: fixed thresholds only as one possible interpretation; include trend-dependent ranges, centreline behaviour, slope, regular and hidden divergence, failure swings, multi-timeframe context and momentum deterioration.
+- MACD, Stochastic, CCI, Williams %R, ROC, ADX/DMI, moving averages, Bollinger Bands, Keltner Channels, ATR and other relevant momentum, trend, volatility and breadth measures.
+- Record formula, lookback, smoothing, price input, timeframe, normalisation, warm-up, missing-data behaviour and parameter sensitivity.
+- Indicators are features or tools, not complete strategies by themselves. Assess incremental information against simple price-based baselines and avoid counting correlated indicators as independent confirmation.
+
+**VWAP**
+- Session VWAP, anchored VWAP, event-anchored and multi-session VWAP, standard-deviation/deviation bands, slope, price location, reclaim/rejection, continuation and reversion hypotheses.
+- VWAP execution benchmarking (TWAP/VWAP/POV and implementation shortfall) must be distinguished from directional VWAP trading signals.
+- Specify anchor selection, reset rules, session/timezone, price and volume fields, band calculation and when the value becomes available.
+- State whether volume is exchange volume, consolidated volume, tick volume or a proxy. CFD tick volume must never be represented as exchange-traded volume.
+
+**Options positioning and GEX**
+- Positive/negative gamma estimates, gamma-flip estimates, strike concentrations, expiry/0DTE effects, implied volatility, skew, term structure, open interest, options volume and dealer-hedging hypotheses.
+- Record source, timestamp, contract coverage, option type, expiry, calculation method, assumptions about dealer positioning and uncertainty.
+- GEX is a modelled estimate. Public options data does not directly reveal the identity, inventory or intent of dealers. Never state that a gamma level will mechanically pin or direct price.
+- Distinguish options-market context from an executable options strategy. Data availability and instrument access must be checked.
+
+**Econometrics, signal processing and alternative representations**
+- ARIMA, GARCH, HAR-RV, Ornstein–Uhlenbeck, Kalman filters, cointegration, Hurst/long-memory, variance ratio, autocorrelation, entropy, wavelets, state-space models and change-point methods.
+- Volume, dollar, range, Renko, imbalance and other event-based bars; document transformation rules and information loss.
+- Triple-barrier labels, purged/embargoed validation, sample weighting and leakage-safe feature construction as research methods, not market edges in themselves.
+
+**Additional model families and specialist domains**
+- Cross-sectional value, quality, size, low-volatility, momentum, carry, factor rotation, crowding and factor timing.
+- Digital-asset-native funding/basis, liquidations, open interest, exchange flows, on-chain measures, tokenomics, unlocks, stablecoin and 24/7 calendar effects.
+- Rates and credit models, yield-curve and spread behaviour, volatility products, single-stock instruments and other specialist markets where permitted data and operational feasibility exist.
+- Portfolio methods such as risk parity, hierarchical risk parity, CVaR, robust optimisation and Black–Litterman; these are allocation/risk methods, not standalone entry signals.
+- Relative-value extensions: Kalman hedge ratios, copula tail dependence, PCA residuals, triangular FX relationships, currency strength and cross-asset correlation changes.
+
+### 9.4 Layer 4 — Trade and position management
+
+This is a first-class knowledge domain covering the full lifecycle after an opportunity is selected.
+
+**Entry and initial protection**
+- Market, limit, stop and stop-limit entries; passive versus aggressive execution; entry on breakout, retest, pullback, reclaim or confirmation.
+- Initial stop placement by fixed distance, volatility, market structure, invalidation level or time.
+- Stop buffers, spread-aware placement, gaps, slippage, rejected orders and cases where the planned stop cannot be relied upon.
+
+**Managing an open position**
+- Fixed targets, measured targets, multiple targets, partial exits and scale-out schedules.
+- Break-even movement: trigger definitions, cost-inclusive break-even, stop movement, and the risk that premature break-even exits reduce expectancy.
+- Trailing methods: fixed distance, ATR/volatility, swing/structure, moving average, channel, chandelier, time and adaptive trails.
+- Pyramiding and adding to winners, scaling down, reducing exposure and position netting.
+- Maximum holding time, session-end, overnight/weekend, rollover and event-based exits.
+- Exit on thesis invalidation, market-structure change, momentum deterioration, volatility/liquidity change or strategy-condition failure.
+- Stop-and-reverse as a separately specified decision, not an automatic consequence of a stop-out.
+
+**Position state and recovery behaviour**
+- Track initial risk, current stop risk, open/unrealised P&L, realised P&L, accrued costs, partial fills, remaining quantity and lifecycle state.
+- Grid, martingale, anti-martingale, averaging down, hedge-lock and recovery systems must be understood and classified. Unbounded or loss-escalating recovery behaviour must be explicitly identified as unsafe and rejected unless a separately approved, bounded risk case demonstrates otherwise.
+- No stop removal, uncontrolled averaging down or hidden escalation of exposure.
+
+Every management method needs exact triggers, order behaviour, costs, edge cases, failure modes and tests. A management technique must not be called effective simply because it improves a chart or one backtest.
+
+### 9.5 Layer 5 — Risk and account protection
+
+This is the knowledge map for risk decisions; it does not assert that AMI's integrated risk capability is complete.
+
+**Core mathematics**
+- Reward-to-risk ratio, break-even win rate and expectancy before costs and after all relevant costs.
+- For a simplified fixed-loss/fixed-win trade with no costs: break-even win rate = loss size / (loss size + win size). For a 1R loss and an RR multiple of R, this is 1 / (1 + R).
+- Net expectancy must account for spread, commission, slippage, financing/swap, partial fills and other instrument-specific costs. Variable winners/losses require the actual outcome distribution, not a single nominal RR.
+- Win rate alone is not a measure of profitability. Include average win/loss, payoff distribution, tail losses, drawdown and uncertainty.
+
+**Sizing and exposure**
+- Fixed fractional, fixed monetary risk, volatility targeting, stop-distance sizing and instrument-aware contract/lot conversion.
+- Aggregate open risk, correlated positions, concentration, sector/currency/underlying exposure, netting and hedges.
+- Leverage, margin utilisation, margin calls, stop-out, gap risk, liquidity risk, currency conversion and account equity changes.
+- Portfolio allocation, risk contribution, diversification, capacity and strategy overlap.
+
+**Account protection and operational risk**
+- Per-trade, daily, weekly and total drawdown controls; loss streaks; exposure ceilings; kill switches; fail-safe behaviour; stale/missing data blocks; broker disconnects; rejected/cancelled orders; duplicate orders; partial fills and restart/recovery.
+- Distinguish realised-loss controls from total equity/open-risk controls. Define how open positions and pending orders are treated.
+- Stress spread widening, slippage, gaps, market closures, volatility shocks and correlated losses.
+
+**Mandatory existing-work audit before new risk design**
+- Inspect joemoney888/bot-contest and the current AMI master plan before proposing new risk code or declaring a capability missing.
+- Map each relevant component as implemented, partial, specified only, tested, untested or absent; inspect sizing, 1R, stops/targets, break-even/trailing, cost-in-R, daily loss stops, kill switches, exposure limits and drawdown metrics.
+- Check whether tests actually cover the claimed behaviour, including open risk, pending orders, partial fills, failure/restart cases and costs.
+- Reconcile contest/research code with the intended integrated AMI capability. Contest-specific limits are not automatically approved production settings.
+- Reuse and improve existing components where appropriate. Do not duplicate existing functionality or treat partial foundations as a complete production risk engine.
+- This catalogue entry is not authority to change code, tests, limits, broker configuration or trading behaviour.
+
+### 9.6 Layer 6 — Discovery, learning, monitoring and improvement
+
+AMI must be capable of searching broadly, learning from evidence and improving through controlled steps.
+
+**Scanning and opportunity coverage**
+- Scan the approved instrument universe and relevant timeframes on a continuous or scheduled basis.
+- Detect developing conditions as well as completed patterns.
+- Track instruments, sessions, strategy families and conditions searched; report coverage gaps, unavailable data and operational blocks.
+- Rank and deduplicate candidate opportunities; explain why an instrument/setup was included, excluded, deferred or rejected.
+- Separate a strategy not finding a setup from a scanner failing to cover the market or from a genuine safety/data block.
+- A no-trade day must have a clear explanation of what was searched and why no candidate qualified. AMI must not force a trade to satisfy a daily target.
+
+**News and event intelligence**
+- Scheduled macro releases, central-bank events, earnings/corporate actions, unexpected news and relevant geopolitical developments.
+- Source credibility, corroboration, publication time, event time, revision time, decision-time availability and instrument relevance.
+- Distinguish confirmed facts, estimates, interpretation and speculation.
+- Record market reaction and post-event behaviour without assuming causation from timing alone.
+- News alerts are context and investigation triggers, not automatic trade instructions.
+
+**Conditional edge and Goldilocks hypothesis**
+- A strategy candidate may perform only when conditions are within a particular measurable range; a weak aggregate average does not alone prove that every conditional version is useless.
+- Conditions must be defined using information available before the decision, not selected retrospectively after observing outcomes.
+- Record the condition's frequency, sample size, uncertainty, transition behaviour and the candidate's performance inside and outside it.
+- Compare with matched baselines and null models; account for multiple testing, candidate-selection bias, realistic costs, holdout integrity and prospective recognition.
+- Test whether AMI can identify the condition in real time and whether the conditional edge persists out of sample and forward.
+- Keep this as a discovery hypothesis until evidence supports it. Do not label a candidate profitable from a favourable subgroup selected after the fact.
+
+**Strategy lifecycle and learning**
+- Hypothesis generation, specification, candidate registry, similarity/deduplication, evaluation, approval, paper/shadow monitoring, promotion, pause, review, adaptation, replacement and retirement.
+- Monitor rolling performance, uncertainty, regime attribution, decay, change points, crowding, capacity, turnover and implementation drift.
+- Define retirement and reactivation rules with hysteresis so strategies do not repeatedly switch on/off due to noise.
+- Preserve rejected and inconclusive candidates and the full search history.
+- Learn from pre-session forecasts, decisions, trades, losses, missed opportunities and no-trade days. Preserve the original forecast/report; do not rewrite it after the outcome.
+- The existing AMI learning/research loop in bot-contest must be inspected and extended where appropriate. Do not create a competing loop.
+- Learning may propose changes; it must not silently alter live strategy rules, risk limits or execution behaviour. Promotion requires separate approval.
+
+### 9.7 Daily market intelligence and self-review capability
+
+The intended production capability includes two pre-session reports and two session-close reviews on each relevant trading day:
+
+1. **One hour before London open:** identify markets AMI favours, candidate opportunities and directions, the conditions required, the reason in plain English, invalidation and uncertainty.
+2. **At London close:** compare the original forecast with actual market behaviour; explain what was right, wrong, missed or unavailable and why.
+3. **One hour before New York open:** update the view using the latest available information and London session; identify new, changed or invalidated opportunities.
+4. **At New York close:** review the original New York forecast against actual behaviour and record lessons.
+
+Reports must be plain English and preserve the original forecast. Distinguish correct analysis with a losing trade, incorrect analysis with a profitable outcome, a missed opportunity, a valid no-trade decision and a search/coverage failure. This is a future capability requirement, not an existing operational service or permission to place trades.
+
+### 9.8 Data-feasibility labels
+
+Every model and relevant knowledge entry must identify its data requirements using one or more of these labels:
+
+- **Current approved data:** only after source, fields, coverage and permission are verified.
+- **Additional public data required:** not assumed to be available now.
+- **Owner-approved provider/source required:** no subscription, connection, collection or refresh without explicit approval.
+- **Not reliably inferable in current environment:** for example, exchange order-book depth or actual dealer inventory from ordinary CFD candles.
+- **Instrument/venue dependent:** only feasible for specified instruments, venues or brokers.
+
+Also record required history, granularity, latency, timestamp quality, update frequency, licensing, revisions, survivorship and data cost. A model must not claim to observe information its source does not contain.
+
+### 9.9 Cross-cutting entry template
+
+Each catalogue entry should, where applicable, record:
+1. Name, aliases and family/layer.
+2. Component type: mechanism, school, indicator, setup, signal, filter, execution, management, risk, strategy, portfolio method or meta-capability.
+3. Hypothesis and observable behaviour.
+4. Instruments, venues, sessions and timeframes.
+5. Required fields, source, granularity and feasibility label.
+6. Exact decision-time detection rule and look-ahead risks.
+7. Entry, exit, invalidation, timeout and lifecycle.
+8. Regime suitability, failure conditions and competing explanations.
+9. Costs, liquidity, execution and capacity.
+10. Risk, sizing, exposure and account constraints.
+11. Evidence class, baseline/null, sample size, uncertainty and selection history.
+12. Dependencies, complexity and operational constraints.
+13. Status: concept, specified, approved for research, tested, rejected, inconclusive, approved for implementation, paper/shadow observed, or separately authorised for deployment.
+
+### 9.10 Taxonomy and alias maintenance
+
+- Preserve the original A–X families as the strategy inventory while mapping them into the six layers.
+- Separate mechanisms, schools, terminology, indicators, setups, signals, filters, execution, management, risk, complete strategies, portfolio methods and system capabilities.
+- Maintain an alias/cross-reference index to prevent duplicate entries and inconsistent definitions.
+- Reconcile overlapping session/calendar families M and R while preserving intraday session effects versus multi-day/annual recurring effects.
+- Cross-link concepts appearing in multiple layers rather than duplicating their definitions.
+- Keep an explicit extension area for new and AMI-discovered models. The catalogue must never become a ceiling on AMI's ability to discover opportunities.
+
+### 9.11 Master-plan capability traceability
+
+| Master-plan capability | Catalogue coverage |
+|---|---|
+| 1. Market data and operational foundations | Layer 1; data-feasibility labels; costs and venue constraints |
+| 2. Market intelligence | Layer 2; market structure, behaviour and regimes |
+| 3. Market scanners | Layer 6; scanning and opportunity coverage |
+| 4. News and event intelligence | Layer 6; news/event intelligence |
+| 5. Strategy discovery and adaptation | Layer 3 and Layer 6; candidate registry, conditional suitability and lifecycle |
+| 6. Trading intelligence and opportunity selection | Layers 2, 3 and 6; ranking and condition-to-strategy suitability |
+| 7. Trade management | Layer 4 |
+| 8. Risk and account protection | Layer 5; existing-work audit required |
+| 9. Learning and performance improvement | Layer 6; forecast/trade review and controlled learning |
+| 10. Controlled validation and execution readiness | Evidence standards, data feasibility, authority gates and lifecycle status |
+
+
+## 10. Current status and next work
+
+- **Catalogue status:** WORKING DRAFT v0.2 — expanded six-layer knowledge architecture; owner review remains open.
+- **Market knowledge capability:** NOT STARTED as a validated operational capability; this document is a knowledge specification, not an operational system.
+- **AMD detector:** NOT SPECIFIED / NOT IMPLEMENTED; AMD remains an observable-behaviour framework requiring a separate specification and approval.
 - **Trading models in this document:** taxonomy entries only; none is approved by virtue of inclusion.
-- **Research, data collection, backtests and implementation:** not authorised by this document.
+- **Research, data collection, backtests, code implementation, provider connections, broker access, strategy activation and trading:** not authorised by this document.
 
-Recommended next stage: independent completeness and architecture review of this catalogue by GLM, Claude and ChatGPT using the same master-plan reference. Ask reviewers to identify missing families, overlaps, ambiguous terminology, data feasibility and unsuitable assumptions. Do not ask them to code, collect data, run experiments or alter trading configuration.
+The v0.2 expansion incorporates the consolidated Claude, GLM and ChatGPT review findings and the owner's explicit requests for VWAP, GEX, harmonics and RSI. Next work should be a focused owner review of any remaining omissions and then separate planning of implementation tasks. Before any risk-system design, complete the existing-work audit in bot-contest; before any learning-loop design, inspect the existing loop and extend it rather than creating a competing one. The catalogue does not authorise either audit to modify code, run experiments or change trading configuration.
