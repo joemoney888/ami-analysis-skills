@@ -129,6 +129,21 @@ Status words follow [the master plan](AMI_MASTER_PLAN.md). A module is IMPLEMENT
 - **Tests:** No path reaches a broker without authorisation; permission revocation; stale state; duplicate request; kill/stop path; no hidden autonomous execution.
 - **Must not:** Enable live or autonomous trading without a separate formal owner decision.
 
+## K. Trading-rule code-development skill
+
+- **Status:** APPROVED AS AN ARCHITECTURAL REQUIREMENT; skill implementation NOT STARTED.
+- **Location:** `ami-analysis-skills`.
+- **Target code repository:** `bot-contest`.
+- **Purpose:** Guide an authorised AI contributor through designing, implementing, testing and documenting new trading rules or controlled changes to existing rules in the actual AMI trading-system codebase.
+- **Inputs:** Canonical AMI master plan; relevant governance and specifications; current `bot-contest` architecture and interfaces; an explicitly authorised task; rule hypothesis and requirements; applicable evidence and risk constraints.
+- **Outputs:** A documented rule proposal; code changes on an approved working branch when authorised; corresponding tests; traceable rule/version metadata; a report of changed files, commits, test results, evidence, limitations and outstanding risks.
+- **Workflow:** Understand existing code; define the rule's market hypothesis and conditions; specify entry, exit, invalidation, costs and risk assumptions; implement in the correct existing component; add/update tests; run only authorised checks; report results for independent review.
+- **Dependencies:** Master plan and governance; repository access; existing strategy interfaces; implementation authorisation; test/evidence standards.
+- **Tests:** Correct rule logic; boundary and invalidation cases; missing/stale inputs; no-look-ahead; cost/risk assumptions; regression protection; reproducibility; no unintended activation or execution.
+- **Failure behaviour:** Stop and report missing interfaces, conflicting architecture, insufficient requirements, failed tests or absent authorisation. Do not create a parallel implementation merely to work around a conflict.
+- **Must not:** Treat the skill as permission to write code; write to `bot-contest` without explicit task-specific authorisation; commit to protected/default branches; silently promote or activate a rule; bypass evidence, risk, integration or execution gates.
+- **Important distinction:** This is a development-time AI skill, not a runtime AMI strategy or an autonomous trading capability.
+
 ## Deferred: AMI philosophy
 
 - **Status:** DEFERRED until the other core capabilities have been built.
