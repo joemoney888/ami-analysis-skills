@@ -611,7 +611,7 @@ Reconciliation must be performed using companion records, not destructive edits.
 4. The adoption point is recorded.
 5. Reconciliation statements identify their source records and signatory.
 6. Legacy records use \`legacy_unverified\` where their provenance cannot be established.
-7. Legacy classification uses the pre-adoption membership rule in R3.1, not a fixed count alone.
+7. Legacy classification uses the pre-adoption membership rule in §3.1, not a fixed count alone.
 8. Post-adoption missing ledger records are classified as integrity/recording failures.
 9. Every reported legacy snapshot count includes source commit and UTC timestamp.
 
@@ -851,9 +851,9 @@ This section makes the review findings traceable to normative requirements. The 
 | C-12 — independent verifier | R4 | Separate verifier implementation; no reuse of appender verification logic |
 | C1 — blocked-cycle chaining | R12 | Explicit normative workflow behaviour and tests |
 | I1 — last-known-good preservation | R13 | Byte-identity preservation and separate blocked assessment |
-| I2 — timestamp/ledger integrity issue | R4 | Event-specific semantics, canonicalisation, anchoring and verifier controls |
+| I2 — exact source definition not recoverable from the supplied v1.1 text/review extract | Unresolved mapping; R4 contains relevant ledger/timestamp controls, but this is not asserted as the original I2 requirement | Must be checked against the original I2 wording before claiming closure |
 | I3 — workflow inventory duty | §5, R11 | Explicit read-only inventory deliverable and acceptance tests |
-| I4 — integration/branch compatibility | §6 | Exact-tip recheck, selective porting, no wholesale merge, owner approval |
+| I4 — GLM-reported remediation/test item; exact original I4 acceptance wording is not present in the supplied v1.1 text | §6 covers branch re-verification and integration safeguards, but exact I4 coverage remains to be confirmed | Do not claim full I4 closure until its original wording/test is available |
 | I5 — narrowly scoped safety PR route | §5, §6, §8 | Governance proposal only; no path-guard change or bypass authorised |
 
 ## 12. Amendment and provenance record
@@ -885,7 +885,7 @@ Other clarifications strengthen R3 trial accounting, R4 canonical serialisation,
 
 The exact v1.1 source is now available in the owner conversation and was used as the normative baseline for this draft. GLM's v1.1 review report itself disclosed that some R-number and C/I mappings had been reconstructed because its earlier workspace did not preserve the full source. Accordingly:
 
-- The coverage map in §11 is a reconciled mapping from the supplied v1.1 text and GLM review findings, not a claim that GLM had a complete word-for-word source comparison at the time.
+- The coverage map in §11 is a reconciled mapping from the supplied v1.1 text and GLM review findings, not a claim that GLM had a complete word-for-word source comparison at the time. The exact I2 definition and exact I4 acceptance wording are not present in the supplied v1.1 text; their mapping is therefore explicitly unresolved rather than inferred.
 - Repository and Actions facts in the GLM report are time-bound and must be rechecked before implementation.
 - No acceptance test has been run by creating this specification.
 - No implementation, integration, research, data collection or prospective capture has been performed or authorised.
