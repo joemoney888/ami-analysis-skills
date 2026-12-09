@@ -15,6 +15,17 @@ The architecture is capability-based. Components may be developed in stages, but
 | 7. Learning and performance | Decision/trade records, attribution, strategy monitoring, diagnostics and controlled improvement | Identify strengths, weaknesses and adaptation needs | Not started as a complete capability |
 | 8. Validation and execution boundary | Unit/integration/simulation/paper validation, permission checks, explicit owner approval and broker boundary | Demonstrate readiness without accidental execution | Execution not authorised; no live capability assumed |
 
+## Repository and development-skill relationship
+
+AMI is developed across two coordinated repositories:
+
+- `ami-analysis-skills`: master plan, architecture, governance, specifications and the specialist AI skills used to guide analysis and software development.
+- `bot-contest`: the trading-system codebase, including trading rules, strategy implementation, research/evidence components and tests.
+
+A specialist trading-rule development skill belongs in `ami-analysis-skills` and is intended to guide authorised AI contributors in creating or modifying trading-rule code in `bot-contest`. It should understand existing interfaces, define the rule precisely, implement changes in the correct component, add tests and produce a traceable report.
+
+This is a controlled development relationship, not unrestricted autonomous write access. The skill does not grant implementation permission, approve a strategy, activate a rule, merge code or authorise broker execution. Each of those actions remains subject to its own explicit approval boundary. The skill must use an approved working branch and report the exact repository, branch, commit, files, tests and evidence.
+
 ## Core operating loop
 
 1. Observe approved market data and verify its quality and timing.
