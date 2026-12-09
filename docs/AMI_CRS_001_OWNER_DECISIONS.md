@@ -1,7 +1,7 @@
 # AMI-CRS-001 v1.2 — Consolidated Owner Decisions and Final Errata Record
 
 **Date:** 9 December 2026  
-**Status:** Prepared for owner decisions — not yet approved  
+**Status:** Owner-approved in principle; detailed owner decisions and errata remain outstanding  
 **Specification:** [AMI-CRS-001 v1.2](AMI_CRS_001_v1_2.md)  
 **Specification blob reviewed:** `3af93fb8313fa2583afedd85190505c8f3fc4a51`  
 **Master plan:** [AMI Master Plan](AMI_MASTER_PLAN.md)  
@@ -198,11 +198,9 @@ The receiving AI must read it first, report the exact commit used, follow the sh
 
 ## 12. Recommended next milestone
 
-Move to **owner decisions and specification acceptance**, with the errata above tracked.
+The owner has approved the v1.2 direction in principle, with the amendments and unresolved items in this record retained. The next milestone is to work through the detailed owner decisions below/above. Do not restart the general review cycle unless a material contradiction or new evidence emerges.
 
-Do not restart the general review cycle unless a material contradiction or new evidence emerges.
-
-After owner decisions are recorded, prepare a separate implementation proposal with:
+After those owner decisions are recorded, prepare a separate implementation proposal with:
 
 - Exact files and repositories affected.
 - Required acceptance tests.
@@ -211,4 +209,14 @@ After owner decisions are recorded, prepare a separate implementation proposal w
 - Dependencies and rollback approach.
 - Explicit approval boundaries.
 
-**Final status:** Ready for owner decisions. Not yet owner-approved, implementation-ready, integrated or authorised for trading.
+**Final status:** Owner-approved in principle on 9 December 2026. The detailed owner decisions and tracked errata are still outstanding. This does not authorise implementation, integration, experiments, data collection, prospective capture, broker connectivity or trading.
+
+## 13. Owner decision record
+
+**Decision:** APPROVED IN PRINCIPLE.
+
+**Date:** 9 December 2026.
+
+**Scope:** The owner accepts the overall AMI-CRS-001 v1.2 direction and agrees to proceed to detailed owner decisions, with the amendments and unresolved items in this document retained as tracked work.
+
+**Not included:** This decision is not approval of every unresolved technical parameter, not closure of I2 or I4, and not implementation, integration, research, data-collection, prospective-capture, broker or trading authorisation.
