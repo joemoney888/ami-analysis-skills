@@ -209,6 +209,8 @@ Identify duplicate or overlapping entries (including the previously noted M/R ov
 **Problem:** A concept may be theoretically relevant but impossible to measure reliably for a particular instrument, venue or historical period. The catalogue does not yet provide a complete, approved source and instrument foundation.
 
 **Proposed change:**
+- Before creating either register, inspect existing records and infrastructure (including, for example, `bot-contest/research/DATA_SOURCES.md`) and extend an existing record where it is suitable; do not create a competing register unnecessarily.
+- Populate or extend registers only from existing documented information available during an authorised read-only review. No provider call, new data collection, subscription, connection, refresh or verification request is authorised by this amendment.
 - Apply a per-family/per-feature feasibility label, with scope and reason: available and verified, partially available, proxy only, unavailable, unknown, or not approved.
 - Add a data-source register recording provider/source, fields, instrument coverage, venue/market, historical start/end, granularity, timestamp semantics, known gaps, licensing/permission status, costs and verification date.
 - Add an instrument/venue register recording instrument identity, venue, product type, contract/CFD specification, trading hours/calendar, timezone, tick/lot/value, volume semantics, costs and approval status.
@@ -392,6 +394,9 @@ Check actual implementation and tests before assigning a status. The master plan
 ### RV-04 — Existing strategy lifecycle and shared market primitives
 Inspect actual registry, scoring, swing/pivot, strategy and evidence interfaces before proposing new abstractions. Claude reported filenames and parameter names, but did not establish full functional correctness.
 
+### RV-05 — Existing data-source, instrument and calendar inventory
+Perform a read-only inventory of existing data-source, instrument/venue and session-calendar records or infrastructure in `bot-contest`. Report the exact files/configuration inspected, what is documented or configured, known limits and gaps, and what is explicitly approved versus unknown or not approved. Do not call providers, collect or refresh data, change configuration, or infer approval from a feed or symbol being present.
+
 **Verification report acceptance:** exact repository, branch and commit; files and functions inspected; tests actually run (if separately authorised); verified capabilities; partial/unverified capabilities; gaps; failure behaviour; and explicit statement of what was not inspected. No code change is part of these audits.
 
 ---
@@ -429,13 +434,15 @@ A reviewer should:
 8. Check consistency with the v0.2 catalogue and master plan.
 9. Return findings against the stable IDs (P1-xx, P2-xx, OD-xx, RV-xx), with exact proposed wording where a correction is needed.
 10. State whether the specification is ready for owner decision, needs targeted correction, or has a material blocker.
+11. For a pre-circulation review, separately state whether it is ready for the other independent reviewers. This readiness statement does not replace or alter the standard verdict.
 
 Reviewers must not edit the catalogue, run experiments, audit or modify trading code, or treat this review request as implementation authority.
 
 ### Required reviewer response format
 - Reviewer and date.
 - Exact master-plan commit and catalogue commit read.
-- Verdict: `READY_FOR_OWNER_DECISION`, `TARGETED_CORRECTIONS_REQUIRED`, or `MATERIAL_BLOCKER`.
+- Verdict: exactly one of `READY_FOR_OWNER_DECISION`, `TARGETED_CORRECTIONS_REQUIRED`, or `MATERIAL_BLOCKER`.
+- For a pre-circulation pass, separately state whether the specification is ready for the other independent reviewers.
 - Missing/incorrect findings, by stable ID.
 - Proposed additions or removals, with rationale and acceptance test.
 - Owner decisions that remain open.
@@ -475,14 +482,16 @@ A reviewer disagreement is not automatically a defect. Explain the substantive d
 
 ## 12. Master-plan and reviewer commit reconciliation
 
-The current branch head was checked during preparation:
+The following commit references distinguish the preparation baseline from the commit that contains this specification:
 - Repository: `joemoney888/ami-analysis-skills`
 - Branch: `ami-master-plan-skills-integration`
-- Branch head: `19ba323045a3a6aa54a89a7dbd5e9f0dd2f1c59c)
-- Master-plan file blob SHA: `fcbbc3ae34f05292db5ae8af93d08513ada34690)
-- Catalogue v0.2 file blob SHA: `d4aee89c28b647884e558e93085e2bcac4c3b9cc)
+- Baseline branch commit used to prepare the specification: `19ba323045a3a6aa54a89a7dbd5e9f0dd2f1c59c` (the parent commit of the specification commit).
+- Specification file commit: `5a840e5171f65599649c9242f1a7a188590112da`.
+- Branch head when this correction pass began: `5a840e5171f65599649c9242f1a7a188590112da`.
+- Master-plan file blob SHA: `fcbbc3ae34f05292db5ae8af93d08513ada34690`.
+- Catalogue v0.2 file blob SHA: `d4aee89c28b647884e558e93085e2bcac4c3b9cc`.
 
-The GPT-6 review used the current master-plan commit `19ba323045a3a6aa54a89a7dbd5e9f0dd2f1c59c). Claude reported reading an earlier master-plan commit `1027d4e8` and comparing it with the current version. The GLM review summary available for this consolidation does not establish an exact master-plan commit SHA. These differences must be disclosed; reviewers of this consolidated specification should use and record the canonical commit available at the time of their review.
+For this GPT-6 independent review and correction pass, the master plan was read at branch commit `5a840e5171f65599649c9242f1a7a188590112da`; its file blob SHA is unchanged from the baseline recorded above. Claude's latest review also records `5a840e51…`. The GLM review summary available for this consolidation does not establish an exact master-plan commit SHA. Each reviewer must record the exact master-plan commit actually read.
 
 The master plan is a moving branch reference. The exact commit recorded by each reviewer, not merely the branch name or URL, is the reproducibility reference.
 
@@ -498,7 +507,7 @@ No amendment has been approved by inclusion in this document.
 | Approve P2-01 to P2-10 | Pending |
 | Defer/reject any listed items | Pending |
 | Resolve OD-01 to OD-07 | Pending |
-| Authorise separate read-only audits RV-01 to RV-04 | Pending |
+| Authorise separate read-only audits RV-01 to RV-05 | Pending |
 | Authorise v0.3 catalogue editing after review | Pending |
 
 **Current authority:** Consolidated specification drafting and independent review only. The v0.2 catalogue remains unchanged. No code, research, data collection, broker, paper-trading or live-trading authority is granted.
