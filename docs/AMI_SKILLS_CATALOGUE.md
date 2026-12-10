@@ -133,15 +133,15 @@ Status words follow [the master plan](AMI_MASTER_PLAN.md). A module is IMPLEMENT
 
 - **Status:** APPROVED AS AN ARCHITECTURAL REQUIREMENT; skill implementation NOT STARTED.
 - **Location:** `ami-analysis-skills`.
-- **Target code repository:** `bot-contest`.
-- **Purpose:** Guide an authorised AI contributor through designing, implementing, testing and documenting new trading rules or controlled changes to existing rules in the actual AMI trading-system codebase.
-- **Inputs:** Canonical AMI master plan; relevant governance and specifications; current `bot-contest` architecture and interfaces; an explicitly authorised task; rule hypothesis and requirements; applicable evidence and risk constraints.
-- **Outputs:** A documented rule proposal; code changes on an approved working branch when authorised; corresponding tests; traceable rule/version metadata; a report of changed files, commits, test results, evidence, limitations and outstanding risks.
-- **Workflow:** Understand existing code; define the rule's market hypothesis and conditions; specify entry, exit, invalidation, costs and risk assumptions; implement in the correct existing component; add/update tests; run only authorised checks; report results for independent review.
-- **Dependencies:** Master plan and governance; repository access; existing strategy interfaces; implementation authorisation; test/evidence standards.
+- **Target code repository:** `AMI` (`joemoney888/AMI`).
+- **Purpose:** Guide an authorised AI contributor through designing, implementing, testing and documenting new trading rules or controlled changes to existing rules in the dedicated AMI application codebase.
+- **Inputs:** Canonical AMI master plan; relevant governance and specifications; current `AMI` architecture and interfaces; an explicitly authorised task; rule hypothesis and requirements; applicable evidence and risk constraints. `bot-contest` may be consulted as a separately identified source repository when the task authorises that review.
+- **Outputs:** A documented rule proposal; code changes on an approved AMI working branch when authorised; corresponding tests; traceable rule/version metadata; a report of changed files, commits, test results, evidence, limitations and outstanding risks.
+- **Workflow:** Understand existing AMI code; define the rule's market hypothesis and conditions; specify entry, exit, invalidation, costs and risk assumptions; implement in the correct AMI component; add/update tests; run only authorised checks; report results for independent review.
+- **Dependencies:** Master plan and governance; AMI repository access; existing AMI interfaces; implementation authorisation; test/evidence standards.
 - **Tests:** Correct rule logic; boundary and invalidation cases; missing/stale inputs; no-look-ahead; cost/risk assumptions; regression protection; reproducibility; no unintended activation or execution.
 - **Failure behaviour:** Stop and report missing interfaces, conflicting architecture, insufficient requirements, failed tests or absent authorisation. Do not create a parallel implementation merely to work around a conflict.
-- **Must not:** Treat the skill as permission to write code; write to `bot-contest` without explicit task-specific authorisation; commit to protected/default branches; silently promote or activate a rule; bypass evidence, risk, integration or execution gates.
+- **Must not:** Treat the skill as permission to write code; write to `AMI` without explicit task-specific authorisation; modify `bot-contest` unless separately and explicitly authorised; commit to protected/default branches; silently promote or activate a rule; bypass evidence, risk, integration or execution gates.
 - **Important distinction:** This is a development-time AI skill, not a runtime AMI strategy or an autonomous trading capability.
 
 ## Deferred: AMI philosophy
