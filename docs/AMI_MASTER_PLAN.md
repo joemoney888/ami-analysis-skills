@@ -85,30 +85,31 @@ Scanners and news intelligence are explicit roadmap capabilities:
 
 ## 6. Current repository position and existing work
 
-Repository: `joemoney888/ami-analysis-skills`.
+AMI is coordinated across three repositories with separate responsibilities:
 
-This master-plan documentation is on branch `ami-master-plan-skills-integration`. It is a documentation branch and is not merged or owner-approved as a production baseline unless the owner separately approves it.
+- **`joemoney888/ami-analysis-skills`** — canonical master plan, architecture, governance, specifications, market-knowledge catalogue, research/evidence protocols and AI development skills. The current documentation branch is `ami-master-plan-skills-integration`. This repository is the authority for project direction; it is not the application implementation repository.
+- **`joemoney888/AMI`** — the dedicated AMI application implementation repository. Application code, application tests, runtime interfaces and implementation-specific documentation belong here. The initial `ami-foundation` branch is a structural scaffold only; it contains no operational trading capability.
+- **`joemoney888/bot-contest`** — the independent LLM trading-bot competition and its demo-account bots, workflows and contest results. It is not the AMI application repository. Preserve its contest operation; do not alter its code, configuration or workflows as collateral AMI work.
 
-The earlier repository snapshot (8 Dec 2026) reported:
-- `main` at `f92c29a` held the early analysis-skills package (10 unit tests).
-- Corrected analysis work and Stage 2A evidence-foundation work were reported in separate, unmerged branches of `bot-contest`.
-- Stage 2B bootstrap calibration work was reported on a separate, unmerged branch of this repository. Its results are exploratory only; the original significance outputs were withdrawn and no replacement statistical procedure was approved.
-- The repository/branch facts are historical snapshots, not live verification. LLMs must check the current branch, commit and files before relying on them.
+The new AMI repository was created from its initial `main` commit `707c027ff4b270081bc1cfc0bc7472829d1fd2b4`. Its initial scaffold was created on branch `ami-foundation`, ending at `79254f1fcdc7257ede5a740c1fbe493505d1b642` at the time this plan was updated. The scaffold contains project documentation, minimal Python packaging metadata and an empty application namespace/test placeholder only. It is not a completed application, and no existing trading code has been migrated.
 
-Do not assume code, data, tests or research exist in this repository merely because they are described in a plan. Distinguish this repository from `joemoney888/bot-contest` and from `joemoney888/index`. Do not change either other repository unless the owner explicitly authorises it.
+Existing code and evidence in `bot-contest` remain potential source material for read-only assessment and selective adaptation. In particular, Stage 2A evidence-foundation work was identified on the separate branch `ami-stage2-evidence-foundation`; it is not assumed to be present in `bot-contest/main` or in `AMI`. Any future port must identify exact source branch/commit/files, dependencies, tests, licence/provenance and known limitations before implementation. Preserve append-only evidence history; do not wholesale-merge historical branches or copy the contest system wholesale.
+
+The earlier repository snapshots and branch comparisons recorded in `AMI_CAPABILITY_RECONCILIATION_MAP.md`, `AMI_FILE_FUNCTION_TRACEABILITY_MATRIX.md` and `WP0_BRANCH_INTEGRATION_DECISION_PACK.md` are dated evidence, not live verification. Re-fetch current repository, branch, commit and files before relying on them.
+
+Do not change `bot-contest` or the default branch/protections of any repository unless the owner explicitly authorises that exact repository and action. The creation of the `AMI` repository and its foundation branch does not authorise trading implementation, research, data collection, broker access or execution.
 
 ## 6A. Repository responsibilities and AI development skills
 
-The AMI project uses two coordinated repositories with distinct responsibilities:
+The three repositories are coordinated parts of one AMI project, not competing projects:
 
-- **`ami-analysis-skills`** is the authority for the AMI master plan, architecture, governance, specifications, research/analysis skills and AI development skills.
-- **`bot-contest`** holds the trading-system implementation, including trading-rule code, strategy components, evidence/research implementation and tests.
+- `ami-analysis-skills` owns the plan, specifications, governance, research knowledge and AI contributor skills.
+- `AMI` owns the actual AMI application implementation and its tests.
+- `bot-contest` remains an independent demo-account competition. It may provide source material for a separately authorised read-only review and selective adaptation, but it is not the target AMI codebase.
 
-These are parts of one AMI project, not competing projects. Code and skills must follow this master plan. The skills repository may contain specialist development instructions that guide an AI to create or modify code in `bot-contest`.
+The specialist trading-rule code-development skill is maintained in `ami-analysis-skills` and, when explicitly authorised, guides implementation in `AMI`. It must read the canonical master plan first, inspect the live `AMI` branch and interfaces, work only on an approved feature branch and report exact files, commits, tests and limitations. Any reference to `bot-contest` must be clearly labelled as a source review or a separately authorised change to the contest repository; it must never be treated as the default AMI implementation target.
 
-A dedicated **trading-rule code-development skill** is an intended capability of `ami-analysis-skills`. It should help an authorised AI contributor understand the existing code, design a rule, implement it in the appropriate place in `bot-contest`, add tests and report evidence and limitations.
-
-The skill itself grants no repository write permission or implementation authority. Each code change still requires explicit task-specific authorisation, an approved working branch and the applicable tests/review. A newly written or tested rule is not automatically approved, promoted, activated or deployed. Research/evidence approval, risk approval, integration and execution permissions remain separate.
+The skill itself grants no repository write permission, research permission, strategy approval, promotion, merge or execution authority. Each action remains subject to its own explicit owner approval. Do not duplicate or replace existing foundations merely because they currently live in the contest repository; assess and selectively adapt them into AMI with traceable provenance.
 
 ## 7. Evidence, testing and research rules
 
