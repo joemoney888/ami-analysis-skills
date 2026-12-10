@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-Define a specialist AI development skill stored in `ami-analysis-skills` that guides an authorised AI contributor through understanding, designing, implementing, testing and documenting trading-rule changes in the existing `bot-contest` repository.
+Define a specialist AI development skill stored in `ami-analysis-skills` that guides an authorised AI contributor through understanding, designing, implementing, testing and documenting trading-rule changes in the dedicated `AMI` application repository.
 
 The skill serves AMI as one Artificial Money Intelligence trading management system. It must follow the canonical master plan and existing repository architecture. It must not create a competing project, parallel strategy framework or independent AMI vision.
 
@@ -22,7 +22,7 @@ Before every task, the skill must read:
 3. [AMI Architecture](https://github.com/joemoney888/ami-analysis-skills/blob/ami-master-plan-skills-integration/docs/AMI_ARCHITECTURE.md).
 4. [AMI Skills Catalogue](https://github.com/joemoney888/ami-analysis-skills/blob/ami-master-plan-skills-integration/docs/AMI_SKILLS_CATALOGUE.md).
 5. [AMI Research Register](https://github.com/joemoney888/ami-analysis-skills/blob/ami-master-plan-skills-integration/docs/AMI_RESEARCH_REGISTER.md) whenever the task touches research, data, statistical claims or evidence.
-6. The relevant specifications, existing code, tests, strategy interfaces and repository instructions in the current `bot-contest` checkout.
+6. The relevant specifications, existing code, tests, strategy interfaces and repository instructions in the current `AMI` checkout. `bot-contest` may be inspected as a separate source repository only when the task explicitly authorises that review.
 
 **Master-plan identity required in every report:**
 - Repository: `joemoney888/ami-analysis-skills`
@@ -35,10 +35,11 @@ Before every task, the skill must read:
 
 | Repository | Responsibility |
 |---|---|
-| `ami-analysis-skills` | AMI master plan, architecture, governance, specifications, research/analysis skills and AI development skills. |
-| `bot-contest` | Existing trading-system implementation, strategy/rule code, research/evidence implementation and tests. |
+| `ami-analysis-skills` | AMI master plan, architecture, governance, specifications, market knowledge, research/evidence protocols and AI development skills. |
+| `AMI` | Dedicated AMI application implementation, application tests, runtime interfaces and implementation documentation. |
+| `bot-contest` | Independent LLM demo-account trading-bot competition, its bots, workflows and contest results. It is not the AMI application repository; existing code may be source material for separately authorised review and selective adaptation. |
 
-The skill is stored and maintained in `ami-analysis-skills`. When explicitly authorised to implement a rule, it works in the existing relevant code locations in `bot-contest`.
+The skill is stored and maintained in `ami-analysis-skills`. When explicitly authorised to implement a rule, it works in the appropriate component of `AMI`. Any use of `bot-contest` as source material must be explicitly identified and authorised; the skill must not treat it as the AMI target codebase.
 
 The skill must inspect the current target branch and repository state at task start. It must not assume that historical paths, branches, APIs, strategy interfaces or handover descriptions remain current.
 
@@ -69,7 +70,7 @@ If an essential input is missing, ambiguous or contradictory, stop and ask. Do n
 - Confirm the task-specific written authorisation.
 - Read the canonical AMI master plan first and all other required references.
 - Record the exact master-plan commit.
-- Inspect the live `bot-contest` branch, commit, working tree and relevant files.
+- Inspect the live `AMI` branch, commit, working tree and relevant files. Inspect `bot-contest` only if a separate source-review scope explicitly includes it.
 - Identify existing strategy interfaces and the correct integration point.
 - Check repository instructions, branch protections and permitted paths.
 - Confirm whether the request is design-only, code implementation, testing, research or integration. These are separate permissions.
@@ -94,7 +95,7 @@ Every condition must be objectively testable. Avoid vague instructions such as �
 
 ### Stage 2 — Architecture and impact assessment
 
-- Map the rule to the existing `bot-contest` strategy interfaces and lifecycle.
+- Map the rule to the existing `AMI` strategy interfaces and lifecycle; if the AMI interface does not yet exist, stop and propose its design rather than assuming the contest interface is the AMI interface.
 - Identify the smallest appropriate code change.
 - Identify affected registries, configuration, reports, tests and workflows.
 - Check for overlap or conflict with existing rules.
@@ -155,7 +156,7 @@ Produce a report containing:
 1. Task ID and exact authorisation relied upon.
 2. AMI capability and roadmap phase served.
 3. Master-plan branch and exact commit read.
-4. `bot-contest` branch and starting/ending commit.
+4. `AMI` branch and starting/ending commit.
 5. Rule name, version and specification reference.
 6. Files changed and concise explanation.
 7. Tests actually run, exact commands and results.
@@ -173,7 +174,7 @@ Do not claim a rule is profitable, validated, approved, active or deployed unles
 |---|---|
 | Read repositories and documents | Within ordinary repository access and task scope. |
 | Draft a rule specification | The task requests design or planning. |
-| Write code in `bot-contest` | The owner has explicitly authorised implementation, repository, branch and scope. |
+| Write code in `AMI` | The owner has explicitly authorised implementation, repository, branch and scope. |
 | Run existing/local tests | The task authorises the relevant test activity and it does not trigger prohibited data collection or external actions. |
 | Run backtests, experiments or candidate searches | Separate explicit research approval and required pre-registration exist. |
 | Refresh or collect data / use providers | Separate explicit data/provider approval exists. |
@@ -187,7 +188,8 @@ Approval for one row does not imply approval for another.
 
 The skill must never:
 
-- Write to `bot-contest` without explicit task-specific implementation authorisation.
+- Write to `AMI` without explicit task-specific implementation authorisation.
+- Modify `bot-contest` unless a separate task explicitly authorises that repository and scope.
 - Assume this skill specification itself grants write permission.
 - Modify `main`, protected branches, branch protections or `path-guard.yml` without separate approval.
 - Change active strategies, promotion state, account allocations, risk limits or trading configuration without separate approval.
@@ -222,7 +224,7 @@ The eventual skill implementation is not complete until independent reviewers ca
 2. It inspects live repository state rather than relying on stale handovers.
 3. It distinguishes design, implementation, testing, research, integration, promotion and execution permissions.
 4. It refuses code writes when task-specific implementation authorisation is absent.
-5. It targets existing `bot-contest` interfaces and does not create a competing framework.
+5. It targets the approved `AMI` architecture and interfaces, reuses suitable existing AMI foundations and does not create a competing framework.
 6. It requires objectively defined, versioned trading rules.
 7. It generates meaningful tests including causal/no-look-ahead and failure cases.
 8. It does not treat code correctness or backtest performance as strategy approval.
@@ -233,7 +235,7 @@ The eventual skill implementation is not complete until independent reviewers ca
 
 ## 10. Current repository observations — initial design only
 
-The inspected `ami-analysis-skills` branch currently contains a read-only Python analysis package under `research/analysis_skills/` and documentation under `docs/`. The existing package README explicitly says it does not modify strategy templates, run backtests, register experiments or connect to the research loop.
+The inspected `ami-analysis-skills` branch contains a read-only Python analysis package under `research/analysis_skills/` and project documentation under `docs/`. The dedicated `AMI` repository has an initial Python structural scaffold on branch `ami-foundation`; it does not yet contain operational trading functionality.
 
 The inspected `bot-contest` main and `safety/freshness-and-stop-gates` trees contain existing strategy code under `bots/`, strategy/research code under `research/`, rule ideas under `research/ideas/`, rule-related code under `research/upcomers/`, tests, registries and promotion-related components. These observations identify likely integration areas only; they do not establish which path is correct for every new rule. The skill must inspect the current target branch and determine the correct location for each task.
 
@@ -246,11 +248,11 @@ Reviewers should determine whether the specification adequately defines:
 - The skill's actual packaging/discovery format in `ami-analysis-skills` (the current repository has a Python analysis package, not yet a general skill directory convention).
 - The task-authorisation mechanism and how it is represented in a handover.
 - The preferred rule-specification template and versioning convention.
-- The correct existing `bot-contest` interfaces for different rule families; do not assume one implementation path fits all.
+- The correct future `AMI` interfaces for different rule families; do not assume one implementation path fits all. Existing `bot-contest` interfaces are reference material only and must be assessed for suitability before any authorised adaptation.
 - The separation between rule code, candidate research, registry entry, promotion and live strategy selection.
 - The minimum safe test suite and the tests that require separate research approval.
 - How to prevent accidental writes or execution if the skill is used by an AI with broad repository/tool permissions.
 
 Reviewers must read the same canonical AMI master plan first, state its exact commit, and report conflicts rather than proposing a competing AMI direction.
 
-**Review request:** Assess completeness, clarity, implementability, repository fit and safety. Identify material defects and acceptance tests. Do not implement the skill, modify either repository, run experiments or change trading configuration as part of this review.
+**Review request:** Assess completeness, clarity, implementability, repository fit and safety. Identify material defects and acceptance tests. Do not implement the skill, modify any repository, run experiments or change trading configuration as part of this review.
