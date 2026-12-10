@@ -184,3 +184,29 @@ Do not allow philosophy drafting to delay the core build. Do not invent or prema
 ## 11. Open owner decisions
 
 Existing unresolved repository, research and evidence decisions remain listed in the final section of `AMI_RESEARCH_REGISTER.md` and the relevant changelog entries. New decisions must be recorded clearly with the question, options, consequences and approval status. Never convert a recommendation into an owner decision without explicit confirmation.
+
+## 12. AMI offline evidence foundation — Stage A correction record
+
+**Owner authorisation:** The owner approved the consolidated Offline Evidence Foundation Correction Specification v0.1 on 10 December 2026. This authorises the bounded Stage A corrections only; it does not authorise a merge, provider/data ingestion, research, broker access, trading or changes to `bot-contest`.
+
+**Implementation repository:** `joemoney888/AMI`  
+**Implementation branch:** `feature/offline-evidence-foundation`  
+**Starting reviewed commit:** `902fb6d519481f2f24d959be8dc2d058cb892461`  
+**Stage A implementation commit:** `7323bf75c6654dcbf3b839a24b02390099f0ce97`  
+**CI:** GitHub Actions run [48657476038](https://github.com/joemoney888/AMI/actions/runs/48657476038) — Python 3.11 offline unit tests, **21 tests passed**.
+
+### Stage A scope completed
+
+- **C01 — recording time:** ledger append timestamps are generated from the ledger's UTC clock; callers cannot supply an append timestamp. A clock can be injected at ledger construction for deterministic tests.
+- **C02 — late-arriving events:** global event-time ordering is no longer enforced across the ledger. Append/recording chronology remains monotonic.
+- **C03 — completed-bar flag:** `Bar.complete` requires an actual boolean.
+- **C09 — ledger verification:** verification revalidates record shape, field types, schema version, event ID/kind, payload root, timestamps, timing constraints and hash-chain links. Boolean schema versions are rejected.
+- **C10 — incomplete final record:** a non-empty JSONL file without a final newline is rejected by verification and append. Automated recovery is not implemented; explicit quarantine/recovery is required.
+- **C15 — bar knowability:** `Bar.available_at` records when a completed bar became available to AMI, separately from `end_at` and provider `retrieved_at`. Historical feature cutoffs include only bars with explicit availability no later than the cutoff; unknown availability is excluded.
+
+### Status and boundaries
+
+Stage A is **implemented and CI-tested**, but has not yet received a fresh independent review. It is not a production or trading capability. The implementation remains on its feature branch; no merge to `main` is authorised. Stage B and Stage C from the approved correction specification remain pending and require their own bounded implementation/review reporting. The implementation did not access market data, providers or brokers, run research/backtests, enable trading, or modify `bot-contest`.
+
+The exact specification, implementation commit, CI result and outstanding review status must be retained in future handovers. Passing tests do not establish trading value, production readiness or execution authority.
+
