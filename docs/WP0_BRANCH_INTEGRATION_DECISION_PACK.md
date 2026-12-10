@@ -4,6 +4,8 @@
 **Review date:** 10 December 2026  
 **Canonical AMI authority:** `docs/AMI_MASTER_PLAN.md`, `ami-master-plan-skills-integration`, commit `00debee971f71eac1fbd7f72f599e5794a2b2e71`  
 **Scope:** Read-only comparison of current `bot-contest` main, Stage 2A evidence foundation and safety/freshness branch, with a refreshed inventory of related branches.
+**Superseding repository decision (10 December 2026):** Following this review, the owner created `joemoney888/AMI` as the dedicated AMI application repository. The earlier recommendation to create an integration branch from `bot-contest/main` is superseded as the AMI implementation route. `bot-contest` remains the independent demo contest. Any future Stage 2A/safety adaptation must target `AMI`, begin with a fresh source review and receive separate task-specific implementation/test approval. This decision pack remains a historical read-only record of the source-branch comparison; it does not authorise a port or change to contest workflows.
+
 
 ## 1. Executive decision
 
