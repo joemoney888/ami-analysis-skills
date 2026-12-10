@@ -2,7 +2,7 @@
 
 **Status:** Proposed sequence — documentation/design only; no implementation authority  
 **Prepared:** 10 December 2026  
-**Canonical authority:** `docs/AMI_MASTER_PLAN.md`, branch `ami-master-plan-skills-integration`, commit `fc5719b7d1d2168685f378e00777837604183c01`.  
+**Canonical authority:** `docs/AMI_MASTER_PLAN.md`, branch `ami-master-plan-skills-integration`, commit `2b7c0f77ce331a06e11590ae0907197bbe9fb86b`.  
 **Inputs:** [AMI Capability Reconciliation Map](AMI_CAPABILITY_RECONCILIATION_MAP.md) and [AMI File/Function-Level Capability Traceability Matrix](AMI_FILE_FUNCTION_TRACEABILITY_MATRIX.md).
 
 This document translates the existing master roadmap and source trace into a dependency-aware order of work. It does not replace the master plan, change its phase definitions or authorise implementation, research, tests, data collection, configuration changes, broker access or trading.
@@ -10,7 +10,7 @@ This document translates the existing master roadmap and source trace into a dep
 ## 1. Sequencing principles
 
 1. **Build AMI as one trading management system.** Research, market knowledge, scanners, news, strategy discovery, evidence and AI skills serve the trading system; they are not separate end products.
-2. **Preserve and integrate before rebuilding.** Reuse sound existing foundations, including the contest implementation and Stage 2A evidence work. Do not duplicate components simply because they live on separate branches.
+2. **Build in the dedicated AMI repository; preserve before adapting.** Implement AMI in `joemoney888/AMI`. Treat existing contest code and Stage 2A evidence work as source material for read-only assessment and selective, approved adaptation—not as AMI's target codebase. Do not duplicate sound foundations or copy the contest system wholesale.
 3. **Market understanding comes before strategy selection.** The Goldilocks process is a hard dependency: recognise market conditions using decision-time information, then assess strategy suitability, compare candidates and select or abstain.
 4. **Coverage is explicit.** AMI should seek opportunities across the approved initial universe, not manufacture trades. A no-trade outcome must explain whether no setup qualified, coverage was incomplete, data was unavailable, or a safety gate blocked action.
 5. **Separate design, implementation, testing, evidence, approval and operation.** Completion of one does not imply the next.
@@ -22,7 +22,7 @@ This document translates the existing master roadmap and source trace into a dep
 
 | Order | Work package | Master-plan phase(s) | Dependency / outcome |
 |---:|---|---|---|
-| 0 | Baseline and branch integration decision | Phase 0 | Know exactly what exists, where it exists and what can safely be integrated |
+| 0 | AMI repository foundation and source reconciliation | Phase 0 | Establish the AMI implementation baseline and identify what can safely be adapted |
 | 1 | Data, instrument, venue and operational foundations | Phases 0–1 | Trustworthy, time-correct, cost-aware inputs and coverage reporting |
 | 2 | Market behaviour and Goldilocks intelligence | Phase 2 | A causal description of market conditions before strategy selection |
 | 3 | Broad market scanner and coverage diagnostics | Phase 3 | Find and explain developing activity across the approved universe |
@@ -42,17 +42,18 @@ The order follows the master plan. Work within a package may be split into desig
 
 **Purpose:** Establish the real implementation baseline before building on top of it.
 
-**Existing foundations to preserve**
-- `bot-contest/main`: strategy templates/search/backtest/doctor, market-structure primitives, data collector, contest runner, sizing, safety and demo promotion workflow.
-- `bot-contest/ami-stage2-evidence-foundation`: append-only hash-chained ledger, causal features, freshness classification, spread provenance and paper-trade reconciliation.
-- `bot-contest/safety/freshness-and-stop-gates`: separate freshness gate and tests.
+**Repository responsibilities and source foundations**
+- `AMI`: dedicated implementation target. The `ami-foundation` branch currently contains only the initial scaffold; no operational trading capability has been migrated.
 - `ami-analysis-skills`: canonical plans, architecture, governance, skills and research/evidence documentation.
+- `bot-contest/main`: independent demo competition. Its strategy templates/search/backtest/doctor, market-structure primitives, data collector, contest runner, sizing, safety and promotion workflow are contest assets, not AMI modules.
+- `bot-contest/ami-stage2-evidence-foundation`: source candidate for selective adaptation of the append-only hash-chained ledger, causal features, freshness classification, spread provenance and paper-trade reconciliation. It is not assumed to be integrated into AMI.
+- `bot-contest/safety/freshness-and-stop-gates`: source candidate for separate review of safety concepts; do not port its global all-fresh blocking behaviour unchanged.
 
 **Work sequence**
-1. Re-fetch live branch heads and exact source paths; this is mandatory because the trace is a dated snapshot.
+1. Re-fetch the live AMI branch and exact source branch heads/paths; the existing trace is a dated snapshot.
 2. Build a branch-by-branch file/function inventory and identify overlap, divergence and dependencies.
 3. Review the Stage 2A evidence foundation and safety branch for integration compatibility, including tests and documented limitations.
-4. Identify the intended integration base and recommend merge/cherry-pick/reimplementation decisions, with risks and rollback considerations.
+4. Define the AMI destination architecture and recommend selective port, adaptation or reimplementation decisions for each source component, with dependencies, risks, provenance and rollback considerations.
 5. Map all existing work to the master-plan phases and mark implemented, partial, missing, blocked or awaiting approval.
 6. Keep the demo contest's existing purpose separate from AMI approval; do not alter its workflow as part of this package.
 
@@ -387,9 +388,9 @@ WP-4 and WP-5 can have separate design work once WP-1 foundations are defined, b
 
 ## 7. Immediate next action
 
-The next appropriate task is **WP-0 completion: a read-only branch integration and evidence-preservation decision pack**. It should refresh live branch heads, map Stage 2A and safety changes against main, identify conflicts/dependencies/tests, and recommend a safe integration sequence. It must not merge branches or alter code.
+The original WP-0 branch-integration decision pack has been completed for the contest repository. The repository split now establishes `AMI` as the implementation target. The next appropriate task is a **read-only AMI baseline and selective-port design review**: inspect the new AMI scaffold, map each retained source foundation to the AMI capability architecture, identify dependencies and incompatibilities, and propose the smallest coherent first implementation package. It must not port code, run tests, change workflows, collect data or connect to a broker.
 
-After that pack is reviewed, the owner can approve one bounded implementation/design task at a time. The order should then proceed to WP-1 and WP-2 before scanner, news, strategy selection or trading-intelligence implementation.
+After that review, the owner can approve one bounded implementation task at a time. The dependency order remains WP-1 and WP-2 before scanner, news, strategy selection or trading-intelligence implementation.
 
 ## 8. Scope and non-claims
 
