@@ -3,6 +3,8 @@
 **Status:** Initial documentation baseline — design/reconciliation only  
 **Prepared:** 10 December 2026  
 **Purpose:** Reconcile (1) existing AMI foundations in `bot-contest`, (2) required capabilities in the AMI master plan, and (3) selected capability ideas from the public `day-trader-skill` project. This map is a planning and traceability document, not evidence that a capability is implemented, validated or authorised.
+**Repository-boundary update (10 December 2026):** The owner has established `joemoney888/AMI` as the dedicated AMI application repository. `bot-contest` is now the separate demo-account competition. All `bot-contest` findings in this map are historical source/reconciliation evidence only; they are not the target AMI codebase and are not assumed to be migrated. See the current [AMI master plan](AMI_MASTER_PLAN.md) and [repository structure decision](https://github.com/joemoney888/AMI/blob/ami-foundation/docs/REPOSITORY_STRUCTURE.md).
+
 
 ## 1. Authority, scope and source snapshots
 
