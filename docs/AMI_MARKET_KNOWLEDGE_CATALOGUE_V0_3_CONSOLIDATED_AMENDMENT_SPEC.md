@@ -368,9 +368,9 @@ Deferral does not mean rejection. Each item should remain visible in the follow-
 
 These questions cannot be settled by reviewer preference. Until the owner decides, catalogue text must state the interim limitation rather than invent an approved scope.
 
-| ID | Decision required | Options / considerations | Safe interim state |
+| ID | Decision required | Options / considerations | Interim state / owner decision |
 |---|---|---|---|
-| OD-01 | Initial approved instrument and venue universe | Start with a narrow verified set; approve a staged expansion; or define a broader universe. Consider CFDs versus exchange-traded products and instrument-specific contract semantics. | `NOT YET APPROVED`; no implied universe. |
+| OD-01 | Initial approved instrument and venue universe | Initial AMI knowledge-development and opportunity-scanning scope approved by the owner on 10 December 2026: NAS100, US500, US30, XAUUSD, GBPUSD, EURUSD and WTI. Instrument-specific venue, feed, symbol mapping, contract specifications and execution permissions remain subject to separate verification/approval. AMI's long-term ambition is coverage of the full market, approached through staged expansion rather than treating this initial list as a permanent limit. | **DECIDED — initial seven-instrument scope approved for knowledge development and opportunity scanning only.** Full-market coverage is the long-term direction. This decision does not approve broker connections, data collection, order execution, paper trading or live trading. |
 | OD-02 | Approved data sources and fields | Name sources and permitted fields, or approve a read-only feasibility inventory first. Consider history, granularity, timestamp quality, costs, licensing and refresh permissions. | `UNKNOWN / NOT APPROVED`; no new collection/provider. |
 | OD-03 | London and New York session definitions | Define the exact event meant by each “open” (cash, futures, FX, broker session or another reference), timezone and DST/calendar authority. | Do not hard-code an assumed open or UTC offset. |
 | OD-04 | Opportunity comparison rollout | Compare all approved markets/families from the outset, or stage by instrument/market/family while measuring coverage gaps. | Design for cross-market comparison; operational universe remains unapproved. |
@@ -500,18 +500,18 @@ The master plan is a moving branch reference. The exact commit recorded by each 
 
 ---
 
-## 13. Approval record — intentionally blank
+## 13. Owner decision record
 
-No amendment has been approved by inclusion in this document.
+Owner decisions are recorded here as they are made. Approval of an instrument's inclusion in AMI's knowledge-development and opportunity-scanning scope does not, by itself, approve a data source, venue, broker connection, strategy, order execution or deployment.
 
 | Decision | Owner response |
 |---|---|
 | Approve P1-01 to P1-10 | Pending |
 | Approve P2-01 to P2-10 | Pending |
 | Defer/reject any listed items | Pending |
-| Resolve OD-01 to OD-07 | Pending |
+| OD-01 — initial instrument universe | **DECIDED 10 December 2026:** NAS100, US500, US30, XAUUSD, GBPUSD, EURUSD and WTI approved for AMI knowledge development and opportunity scanning. Long-term ambition: full-market coverage through staged expansion. No venue, data-source, broker or trading permission implied. |
 | Authorise separate read-only audits RV-01 to RV-05 | Pending |
-| Resolve OD-01 to OD-08 | Pending |
+| Resolve OD-02 to OD-08 | Pending |
 | Authorise v0.3 catalogue editing after review | Pending |
 
 **Current authority:** Consolidated specification drafting and independent review only. The v0.2 catalogue remains unchanged. No code, research, data collection, broker, paper-trading or live-trading authority is granted.
