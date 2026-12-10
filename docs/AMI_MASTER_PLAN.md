@@ -21,7 +21,7 @@ AMI is not expected to predict every market move. It is expected to keep searchi
 ## 2. Core capabilities AMI must have
 
 1. **Market data and operational foundations** — reliable instrument information, market data, timestamps, trading sessions, costs, data-quality checks and operational monitoring.
-2. **Market intelligence** — understand price behaviour, trends, ranges, volatility, support/resistance, breakouts, false breakouts, retests, reversals and structural transitions.
+2. **Market intelligence and condition recognition** — understand the market before selecting a strategy: identify price behaviour, trends, ranges, volatility, support/resistance, breakouts, false breakouts, retests, reversals, structural transitions and the conditions currently present. This is the first decision layer on which strategy suitability and opportunity selection depend.
 3. **Market scanners** — continuously scan the available instruments and timeframes for developing activity and potential opportunities; explain why instruments are included or excluded.
 4. **News and event intelligence** — monitor relevant financial news, economic calendars and scheduled events; assess relevance, source reliability, timing and potential market impact.
 5. **Strategy discovery and adaptation** — identify when existing rules do not fit; discover new strategies and combinations of rules; evaluate, compare, select, monitor, improve, replace or retire strategies.
@@ -58,8 +58,11 @@ Research, testing, evidence integrity and independent review are supporting work
 Strategy discovery and adaptation is a core AMI capability, not an optional future extra.
 
 AMI should be able to:
-- recognise market behaviours and conditions using information available at the time;
-- identify where current strategies are unsuitable, unavailable or deteriorating;
+- understand and describe current market conditions first, using only information available at the decision time; market understanding is a prerequisite for strategy selection, not an optional filter applied after a strategy has been chosen;
+- maintain an explicit account of the conditions, behaviours, dependencies and failure environments for each strategy candidate, distinguishing intended operating conditions from conditions in which it is unsuitable or untested;
+- match the current market to the most suitable available strategy or strategy combination, comparing alternatives rather than defaulting to one familiar rule set;
+- recognise when conditions are changing and reassess whether the selected strategy remains suitable before, during and after a trade;
+- identify where current strategies are unsuitable, unavailable or deteriorating, without treating poor performance outside a strategy's intended conditions as sufficient evidence that the strategy itself is invalid;
 - search for alternative trading approaches and rule combinations;
 - document each candidate's hypothesis, entry/exit rules, instruments, timeframe, costs, risks and intended market conditions;
 - evaluate candidates without leaking holdout information or repeatedly selecting on the same evidence;
@@ -68,6 +71,8 @@ AMI should be able to:
 - keep scanning and searching when one strategy family does not fit.
 
 A new idea is not automatically a deployable strategy. It must earn confidence through appropriate evidence and pass risk and operational controls before it can receive trading authority. Discovery, evaluation, approval and execution remain separate steps.
+
+**Market-first / Goldilocks operating principle:** AMI must understand the market conditions that exist at the time before choosing which strategy to apply. Strategy performance and suitability are conditional on those conditions. A strategy must not be declared invalid, ineffective or without an edge merely because it was tested or attempted when its intended operating conditions were absent. AMI must assess whether the strategy was suitable for the conditions, whether those conditions were correctly recognised, and whether the strategy behaved as expected when they were present. Equally, a market-condition explanation must not excuse poor results when the strategy was used within its claimed conditions. AMI must learn both sides: how to recognise the market and how to select the right strategy for it. This principle does not permit retrospective condition selection, unapproved research, or relaxed evidence, risk or approval controls.
 
 ## 5. News and market scanners
 
