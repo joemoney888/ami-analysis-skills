@@ -20,13 +20,13 @@ Every handover/report must state the AMI capability and roadmap phase it serves;
 |---|---|---|
 | Reading | Inspect repositories, existing data and documents | Reading any account, broker or credential |
 | Documentation | Propose edits; make documentation-only changes on a separate branch when requested/within the assigned task | Changing recorded research results/protocols; changing protected/default branches; merging |
-| Code | Read-only review; isolated code work only when specifically authorised | Any implementation not specifically authorised; merging; changing existing strategies, paper-trading behaviour, collection schedules or workflows |
+| Code | Read-only review; isolated AMI application work only when specifically authorised | Any implementation not specifically authorised; merging; changing AMI strategies, paper-trading behaviour, collection schedules or workflows |
 | Data | Use data already in the repositories for an authorised task | Any new collection, refresh, provider, subscription or paid service |
 | Research | Describe, review and design | Running any new study, experiment, backtest campaign or candidate search unless explicitly authorised and pre-registered; M5 (closed); confirmatory tests |
 | Risk limits | Describe and design mechanisms | Setting or activating any risk limit, allocation or sizing policy |
 | Trading | Nothing that can reach a broker | Broker access; anything that could place, modify or cancel an order; live or autonomous trading |
 
-Do not change `main`, repository protections or `path-guard.yml` without explicit owner approval. Do not modify `bot-contest` or `index` unless the owner explicitly authorises that repository and task.
+Do not change `main`, repository protections or `path-guard.yml` without explicit owner approval. AMI application implementation belongs in `joemoney888/AMI`. Do not modify `bot-contest` or `index` unless the owner explicitly authorises that exact repository and task. `bot-contest` remains the separate demo-account competition; its workflows and contest operation must not be changed as collateral AMI work. The `ami-analysis-skills` repository remains the authority for plans, specifications, governance, research knowledge and AI development skills.
 
 ## Daily opportunity-search ambition
 
