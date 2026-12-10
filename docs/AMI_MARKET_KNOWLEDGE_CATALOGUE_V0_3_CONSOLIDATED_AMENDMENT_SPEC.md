@@ -70,6 +70,8 @@ A reviewer may identify what needs auditing, but must not claim existing code is
 - None of the reviews authorises implementation, research, data collection or trading.
 
 ### Important limits of the reviews
+
+The reviewer verdicts and contributions summarised in this section are the consolidator's account of out-of-band review submissions supplied for this work. Those submissions are not committed alongside this specification and are not independently verifiable from repository contents alone. Preserve or archive the original submissions if a durable, independently inspectable review record is required.
 - Claude's `bot-contest` inspection was limited and did not establish that the named functions are correct or safe. No full risk audit was completed.
 - GLM did not inspect `bot-contest` code.
 - GPT-6 did not inspect `bot-contest` code.
@@ -105,6 +107,7 @@ These are the consolidated high-priority items. IDs are stable references for ow
 
 **Proposed change:**
 - Treat the full condition search as a registered family of trials.
+- This governance amendment authorises no conditional-edge, regime or Goldilocks study. Any such study requires separate owner approval under the master plan and remains unauthorised until that approval is recorded.
 - Count strategy candidates, indicators/features, thresholds/ranges, timeframes, sessions, instruments, filters, combinations and trade-management parameters.
 - Define condition labels using information available before the decision.
 - Compare with condition-matched baselines, not only the unconditional strategy average.
@@ -128,7 +131,7 @@ Each forecast claim should record:
 - forecast horizon and resolution timestamp;
 - conditions required and invalidation;
 - confidence or probability where meaningful;
-- baseline against which it is scored;
+- baseline against which it is scored, including at least one naive baseline declared in advance and appropriate to the claim (for example, persistence/random-walk where applicable);
 - predeclared resolution rule and source;
 - data snapshot/provenance and model/rule version;
 - publication timestamp and session/timezone definition.
@@ -161,13 +164,14 @@ Stale or incomplete data must produce `NOT ASSESSED`, not a pass, fail or silent
 
 **Proposed change:**
 - Define one canonical candidate/strategy knowledge record, with required fields and explicit optional fields.
-- Define one lifecycle vocabulary and map it to the applicable CRS evidence/outcome states.
+- Define one lifecycle vocabulary and map it only to the applicable owner-approved version of the CRS evidence/outcome framework. If no applicable CRS version is owner-approved, record the mapping as pending; no state assignment may depend on an unapproved CRS version.
 - Include, as distinct states where appropriate: proposed, specified, exploratory, paper/shadow observed, validated (with validation scope stated), approved, active, paused, decaying, rejected and retired.
+- Define `validated` but make it unreachable by default: no candidate may be assigned `validated` until the owner separately approves the statistical method and validation standard that define it. Until then, use applicable existing evidence terms (such as tested, inconclusive or paper/shadow observed) without treating them as equivalent to `validated`.
 - Remove or qualify ambiguous terms such as `paper-validated`.
 - Make clear that evidence status, owner approval, operational status and trading authority are separate dimensions.
 - Reconcile the catalogue's §5, §9.9, §9.11 and related templates/status lists.
 
-**Acceptance test:** Every template and status reference in the catalogue resolves to one canonical definition; no status implies approval or trading authority; a candidate's evidence, lifecycle and permission state can be represented without contradiction.
+**Acceptance test:** Every template and status reference in the catalogue resolves to one canonical definition; no status implies approval or trading authority; a candidate's evidence, lifecycle and permission state can be represented without contradiction; no record assigns `validated` before an owner-approved validation method and standard exist; and no lifecycle mapping depends on an unapproved CRS version.
 
 ### P1-06 — Shared causal swing/pivot confirmation standard
 
@@ -192,15 +196,15 @@ Stale or incomplete data must produce `NOT ASSESSED`, not a pass, fail or silent
 **Proposed change:**
 Create one mapping row for every A–X family and AMD, with:
 - primary layer and any secondary layer;
-- component type (concept, model/setup, signal, filter, execution method, risk method, portfolio method or complete strategy);
+- component type(s) present in the family; a family may contain several types, so record the set of types present or map component type at item level where needed;
 - underlying mechanism tags;
 - aliases and related/overlapping families;
 - data-feasibility label;
-- current evidence/lifecycle status.
+- family knowledge status (documented, partially documented or not yet documented), kept separate from the evidence/lifecycle status of individual entries, which follows P1-05.
 
 Identify duplicate or overlapping entries (including the previously noted M/R overlap) and distinguish legitimate cross-listing from duplicate definitions. Do not delete useful knowledge merely to force a single category.
 
-**Acceptance test:** Every A–X family and AMD appears exactly once in the mapping index; all have a primary layer, component type and feasibility label; aliases and overlaps are explicit; no family is silently dropped.
+**Acceptance test:** Every A–X family and AMD appears exactly once in the mapping index; all have a primary layer, component-type coverage and feasibility label; family knowledge status is distinct from entry-level lifecycle status; aliases and overlaps are explicit; no family is silently dropped.
 
 ### P1-08 — Data feasibility, source register and instrument/venue register
 
@@ -211,13 +215,13 @@ Identify duplicate or overlapping entries (including the previously noted M/R ov
 **Proposed change:**
 - Before creating either register, inspect existing records and infrastructure (including, for example, `bot-contest/research/DATA_SOURCES.md`) and extend an existing record where it is suitable; do not create a competing register unnecessarily.
 - Populate or extend registers only from existing documented information available during an authorised read-only review. No provider call, new data collection, subscription, connection, refresh or verification request is authorised by this amendment.
-- Apply a per-family/per-feature feasibility label, with scope and reason: available and verified, partially available, proxy only, unavailable, unknown, or not approved.
+- Apply a per-family/per-feature feasibility label using the single vocabulary already defined in v0.2 §9.8: `Current approved data`, `Additional public data required`, `Owner-approved provider/source required`, `Not reliably inferable in current environment`, or `Instrument/venue dependent`. Record scope and reason. Replacing this vocabulary requires an explicit owner decision before v0.3 text is drafted.
 - Add a data-source register recording provider/source, fields, instrument coverage, venue/market, historical start/end, granularity, timestamp semantics, known gaps, licensing/permission status, costs and verification date.
 - Add an instrument/venue register recording instrument identity, venue, product type, contract/CFD specification, trading hours/calendar, timezone, tick/lot/value, volume semantics, costs and approval status.
 - Unknown or unapproved entries remain explicitly `UNKNOWN` / `NOT YET APPROVED`; do not infer approval from availability.
-- Distinguish direct observations from proxies and modelled estimates (for example, spot-FX VWAP proxies and GEX estimates).
+- Record data provenance as a separate attribute from feasibility: `direct observation`, `proxy`, or `modelled estimate` (for example, spot-FX VWAP proxies and GEX estimates).
 
-**Acceptance test:** Every A–X/AMD family has a feasibility state; every asserted source or instrument field has provenance and verification status; unknowns remain visible; no unapproved provider, instrument or data collection is represented as approved.
+**Acceptance test:** Every A–X/AMD family has a feasibility state using the v0.2 §9.8 vocabulary; direct/proxy/modelled provenance is recorded separately; every asserted source or instrument field has provenance and verification status; unknowns remain visible; no unapproved provider, instrument or data collection is represented as approved.
 
 ### P1-09 — Cross-market and cross-strategy opportunity comparison/selection
 
@@ -245,13 +249,13 @@ Define the required decision framework and inputs, without prematurely choosing 
 **Problem:** The v0.2 catalogue states that it incorporates consolidated reviewer findings more comprehensively than the traceable evidence supports. Section 7's capability list is less complete than §9.11, and some definitions/templates are inconsistent across sections.
 
 **Proposed change:**
-- Add a review disposition matrix: accepted, partly accepted, deferred, rejected, or already covered, with rationale and source reviewer.
+- Add a review disposition matrix with exactly one row for every recommendation in every source review, keyed by source reviewer and stable finding ID. Record the disposition (`accepted`, `partly accepted`, `deferred`, `rejected` or `already covered`), destination and rationale.
 - Correct blanket claims that all review findings have been incorporated.
 - Reconcile the capability lists in §7 and §9.11 with the master plan's ten core capabilities.
 - Cross-reference canonical definitions instead of repeating inconsistent copies.
 - Record unresolved disagreements and owner decisions.
 
-**Acceptance test:** Every material review recommendation has a disposition and destination; catalogue capability summaries do not omit master-plan capabilities; no statement claims full incorporation without a traceable mapping.
+**Acceptance test:** Every source-review recommendation has exactly one disposition row, destination and rationale; no recommendation is omitted as immaterial without a recorded reason; catalogue capability summaries do not omit master-plan capabilities; no statement claims full incorporation without a traceable mapping.
 
 ---
 
@@ -295,7 +299,7 @@ Add explicit coverage for scheduled events, market opens/closes, rollovers, fixi
 
 **Source:** GLM additional recommendations; GPT-6 M5.
 
-Cover market, limit, stop, stop-limit, OCO, GTC/GTD, partial fills, rejection, cancellation, modification, slippage and the distinction between broker-side and system-managed stops. This is knowledge coverage, not permission to connect to a broker or execute orders.
+Extend Layer 4 and Layer 1 only with order-lifecycle items not already covered in v0.2: OCO, GTC/GTD, order modification and the distinction between broker-side and system-managed stops. Cross-reference existing entry-order coverage in v0.2 §9.4 and partial-fill, rejection and requote coverage in §9.1/§9.5 instead of duplicating it. This is knowledge coverage, not permission to connect to a broker or execute orders.
 
 **Acceptance test:** Lifecycle concepts and failure states are represented; no text implies an order capability is implemented or authorised.
 
@@ -371,8 +375,9 @@ These questions cannot be settled by reviewer preference. Until the owner decide
 | OD-03 | London and New York session definitions | Define the exact event meant by each “open” (cash, futures, FX, broker session or another reference), timezone and DST/calendar authority. | Do not hard-code an assumed open or UTC offset. |
 | OD-04 | Opportunity comparison rollout | Compare all approved markets/families from the outset, or stage by instrument/market/family while measuring coverage gaps. | Design for cross-market comparison; operational universe remains unapproved. |
 | OD-05 | Initial venue/product coverage | Decide whether the first catalogue release is instrument-agnostic or explicitly scoped to verified venue/product mechanics. | Describe generic concepts separately from instrument-specific feasibility. |
-| OD-06 | Risk and learning code audit authority | Separately authorise a read-only audit of existing `bot-contest` risk/account-protection and learning-loop code, including scope and branch. | No audit claim; no code change. |
+| OD-06 | Read-only audit authority for existing AMI capabilities | Separately authorise some or all of RV-01 to RV-05, specifying the scope and branch for each: risk/account protection, learning loop, scanner/news, strategy lifecycle/shared market primitives, and data-source/instrument/calendar inventory. | No audit claim; no code change; no provider calls or data collection. |
 | OD-07 | Daily forecast confidence format | Decide whether confidence is qualitative, numeric probability, calibrated probability, or claim-specific. | Record uncertainty honestly; do not imply calibrated probabilities. |
+| OD-08 | Statistical method and validation standard for the `validated` lifecycle state | Separately approve the method, validation standard and scope that would make `validated` assignable. | `validated` remains unreachable; no candidate may receive this state until approval is recorded. |
 
 The owner may answer only some questions. Partial decisions must be recorded as partial; unanswered items remain open.
 
@@ -403,20 +408,18 @@ Perform a read-only inventory of existing data-source, instrument/venue and sess
 
 ## 9. Corrections and consistency checks to apply if v0.3 is approved
 
-The following editorial/technical consistency checks should accompany the approved amendment set:
+Use the following pointer checklist when drafting the approved v0.3 catalogue. The referenced P1/P2 item is the single normative source for each requirement; this section must not create competing wording.
 
-1. Reconcile all template and lifecycle references, particularly §5, §9.9 and §9.11.
-2. Reconcile the catalogue's capability summary with the ten core capabilities in the master plan.
-3. Resolve the inconsistent or ambiguous formula notation for R and reward multiple.
-4. Clarify spot-FX volume/VWAP limitations and label proxies.
-5. Ensure harmonic/Fibonacci tolerance bands, parameter ranges and other variants are included in trial accounting where evaluated.
-6. Ensure all session-dependent material states timezone and DST handling.
-7. Ensure data-feasibility labels distinguish direct data, proxy, modelled estimate, unavailable, unknown and not approved.
-8. Ensure no lifecycle/evidence term implies owner approval or execution permission.
-9. Ensure all accepted, deferred and rejected review findings appear in a disposition matrix.
-10. Preserve the six-layer architecture and existing A–X family content unless an explicit owner-approved change says otherwise.
-
----
+1. Apply **P1-05** to reconcile the candidate template and lifecycle references in catalogue §5, §9.9 and §9.11.
+2. Apply **P1-10** to reconcile the capability summary with the master plan's ten core capabilities and to produce the review disposition matrix.
+3. Apply **P2-01** for reward-to-risk notation and worked examples.
+4. Apply **P2-03** for spot-FX volume/VWAP limitations and provenance.
+5. Apply **P1-02** multiplicity accounting to every evaluated variant, including harmonic/Fibonacci tolerance bands and parameter ranges.
+6. Apply **P2-06** timezone, calendar and DST semantics to all session-dependent material.
+7. Apply **P1-08** for the single v0.2 §9.8 feasibility vocabulary and the separate direct/proxy/modelled provenance attribute.
+8. Apply **P1-05** so no lifecycle or evidence term implies validation, owner approval or execution permission.
+9. Apply **P1-10** so every source-review recommendation has an explicit disposition, destination and rationale.
+10. Preserve the six-layer architecture and existing A–X family content unless an explicit owner-approved decision says otherwise.
 
 ## 10. Acceptance criteria for the consolidated reviewer pass
 
@@ -440,7 +443,7 @@ Reviewers must not edit the catalogue, run experiments, audit or modify trading 
 
 ### Required reviewer response format
 - Reviewer and date.
-- Exact master-plan commit and catalogue commit read.
+- Exact master-plan commit, v0.2 catalogue commit and exact specification commit read; identify whether the original specification commit or the corrected commit under review was examined.
 - Verdict: exactly one of `READY_FOR_OWNER_DECISION`, `TARGETED_CORRECTIONS_REQUIRED`, or `MATERIAL_BLOCKER`.
 - For a pre-circulation pass, separately state whether the specification is ready for the other independent reviewers.
 - Missing/incorrect findings, by stable ID.
@@ -491,9 +494,9 @@ The following commit references distinguish the preparation baseline from the co
 - Master-plan file blob SHA: `fcbbc3ae34f05292db5ae8af93d08513ada34690`.
 - Catalogue v0.2 file blob SHA: `d4aee89c28b647884e558e93085e2bcac4c3b9cc`.
 
-For this GPT-6 independent review and correction pass, the master plan was read at branch commit `5a840e5171f65599649c9242f1a7a188590112da`; its file blob SHA is unchanged from the baseline recorded above. Claude's latest review also records `5a840e51…`. The GLM review summary available for this consolidation does not establish an exact master-plan commit SHA. Each reviewer must record the exact master-plan commit actually read.
+The corrected Claude review submission reports that it read the master plan at branch commit `81a88638163b9275b4495d1a6a833a1bca2934a2`; the corrected GLM review submission independently reports the same commit and identifies the master-plan blob SHA above. Both report reading the corrected specification at commit `81a88638163b9275b4495d1a6a833a1bca2934a2` and v0.2 catalogue at commit `19ba323045a3a6aa54a89a7dbd5e9f0dd2f1c59c`. These are reviewer-reported facts from supplied out-of-band submissions, not repository-verifiable records unless the submissions are archived. The GPT-6 review notes available for this consolidation do not provide a verifiable, tool-backed record of the exact repository commits read; no exact GPT-6 read commit is asserted here. Each future reviewer must record the exact master-plan commit, catalogue commit and specification commit actually read.
 
-The master plan is a moving branch reference. The exact commit recorded by each reviewer, not merely the branch name or URL, is the reproducibility reference.
+The master plan is a moving branch reference. The exact commit recorded by each reviewer, not merely the branch name or URL, is the reproducibility reference. A specification commit cannot contain its own commit SHA; reviewers must therefore identify the exact corrected commit they examined in their response.
 
 ---
 
@@ -508,6 +511,7 @@ No amendment has been approved by inclusion in this document.
 | Defer/reject any listed items | Pending |
 | Resolve OD-01 to OD-07 | Pending |
 | Authorise separate read-only audits RV-01 to RV-05 | Pending |
+| Resolve OD-01 to OD-08 | Pending |
 | Authorise v0.3 catalogue editing after review | Pending |
 
 **Current authority:** Consolidated specification drafting and independent review only. The v0.2 catalogue remains unchanged. No code, research, data collection, broker, paper-trading or live-trading authority is granted.
