@@ -6,7 +6,7 @@ The architecture is capability-based. Components may be developed in stages, but
 
 | Layer | Responsibility | Intended outcome | Current position |
 |---|---|---|---|
-| 1. Market data and operational foundations | Instruments, bars/quotes, sessions, timestamps, costs, data quality, provenance, freshness and system health | Trustworthy, time-correct inputs | Partly built in separate `bot-contest` work; verify live state |
+| 1. Market data and operational foundations | Instruments, bars/quotes, sessions, timestamps, costs, data quality, provenance, freshness and system health | Trustworthy, time-correct inputs | No operational AMI implementation yet; source foundations exist in separate `bot-contest` work and require selective review/port |
 | 2. Market intelligence | Price behaviour, market structure, trends, ranges, volatility, support/resistance, breakouts, false breaks, retests and transitions | Understand what markets are doing | Not a validated operational capability |
 | 3. Scanning and context intelligence | Broad market scanners, instrument/timeframe coverage, news and economic events | Find developing activity and explain why it matters | Not started; approved news/calendar sources not established |
 | 4. Strategy discovery and registry | Strategy hypotheses, rule definitions, discovery, evaluation, versioning, suitability and lifecycle | Find alternatives when current rules do not fit | Not started as an operational capability |
@@ -17,14 +17,15 @@ The architecture is capability-based. Components may be developed in stages, but
 
 ## Repository and development-skill relationship
 
-AMI is developed across two coordinated repositories:
+AMI is coordinated across three repositories with distinct responsibilities:
 
-- `ami-analysis-skills`: master plan, architecture, governance, specifications and the specialist AI skills used to guide analysis and software development.
-- `bot-contest`: the trading-system codebase, including trading rules, strategy implementation, research/evidence components and tests.
+- **`ami-analysis-skills`:** canonical master plan, architecture, governance, specifications, market knowledge, research/evidence protocols and AI development skills.
+- **`AMI`:** dedicated application implementation repository. AMI application code, application tests, runtime interfaces and implementation documentation belong here.
+- **`bot-contest`:** independent LLM demo-account trading-bot competition, its bots, workflows and contest results. It is not the AMI application repository and must remain operationally separate.
 
-A specialist trading-rule development skill belongs in `ami-analysis-skills` and is intended to guide authorised AI contributors in creating or modifying trading-rule code in `bot-contest`. It should understand existing interfaces, define the rule precisely, implement changes in the correct component, add tests and produce a traceable report.
+The initial `AMI` `ami-foundation` branch is only a structural scaffold. Existing Stage 2A evidence and other implementation foundations identified in `bot-contest` are source material, not already integrated AMI capabilities. Any port requires a read-only source review, exact branch/commit/file identification, dependency and licence assessment, conflict analysis, task-specific owner approval and traceable implementation in `AMI`.
 
-This is a controlled development relationship, not unrestricted autonomous write access. The skill does not grant implementation permission, approve a strategy, activate a rule, merge code or authorise broker execution. Each of those actions remains subject to its own explicit approval boundary. The skill must use an approved working branch and report the exact repository, branch, commit, files, tests and evidence.
+A specialist trading-rule development skill is maintained in `ami-analysis-skills` and guides authorised work in `AMI`. It must inspect the current AMI branch and interfaces, work only on an approved feature branch and report exact repository, branch, commits, files, tests and evidence. It does not grant write, research, strategy approval, merge, promotion or execution permission. Any separate change to `bot-contest` requires explicit authorisation naming that repository and task.
 
 ## Core operating loop
 
