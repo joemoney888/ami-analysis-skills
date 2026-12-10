@@ -6,6 +6,8 @@
 **Related map:** [AMI Capability Reconciliation Map](AMI_CAPABILITY_RECONCILIATION_MAP.md)
 
 This matrix identifies concrete source locations and interfaces for the reviewed capabilities. It does not claim that a component is an integrated AMI capability. A file's presence is not proof that its code is used in the active runtime, that its tests pass, or that its output is validated for trading.
+**Repository-boundary update (10 December 2026):** `joemoney888/AMI` is now the dedicated AMI implementation target. The `bot-contest` paths below are a dated source-code inventory for read-only assessment and selective adaptation only. They are not AMI's live application paths and no code is assumed to have been migrated. Reconcile this matrix against the current AMI branch before any implementation.
+
 
 ## 1. Repository and branch snapshots
 
